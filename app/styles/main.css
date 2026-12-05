@@ -974,6 +974,15 @@ main > section,
   display: block;
 }
 
+.showcase-row:nth-child(4) .browser-visual {
+  background: #f8f4eb;
+}
+
+.showcase-row:nth-child(4) .browser-visual img {
+  object-fit: contain;
+  object-position: center;
+}
+
 .iframe-loader {
   position: absolute;
   inset: 0;
