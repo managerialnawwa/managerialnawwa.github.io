@@ -869,9 +869,17 @@
       }
     }
 
-.admin-app { min-height:100vh; overflow:auto; }
-.admin-app .workspace { min-height:calc(100vh - 60px); }
-.admin-app .editor-pane { max-height:calc(100vh - 60px); }
+.admin-app { min-height:100vh; overflow-x:hidden; overflow-y:auto; }
+.admin-app .workspace { min-height:calc(100vh - 60px); grid-template-columns:minmax(0, 460px) minmax(0, 1fr); }
+.admin-app .workspace > * { min-width:0; }
+.admin-app .editor-pane { max-height:calc(100vh - 60px); min-width:0; overflow-x:hidden; }
+.admin-app .editor-card,
+.admin-app .friendly-card,
+.admin-app .friendly-list,
+.admin-app .friendly-fields,
+.admin-app .nested-list { min-width:0; max-width:100%; }
+.admin-app .field-box input,
+.admin-app .field-box textarea { min-width:0; max-width:100%; }
 .admin-app .preview-pane { min-height:calc(100vh - 60px); }
 .admin-app .field-box input[type="color"] { display:block; width:100%; height:34px; border:0; background:transparent; padding:0; }
 .admin-app .field-box textarea { min-height:72px; resize:vertical; }
@@ -896,16 +904,17 @@
 .admin-app .order-item > .order-item-left { flex:1; }
 .admin-app .hidden-label { font-size:10px; color:var(--ink-muted); }
 .admin-app .btn-publish:disabled { opacity:.55; cursor:wait; }
-.admin-app .preview-stage { min-height:560px; }
-.admin-app .admin-preview-frame { border:0; width:100%; height:100%; min-height:650px; background:#fff9fb; }
+.admin-app .preview-stage { width:100%; min-height:0; padding:0; aspect-ratio:16 / 9; flex:0 0 auto; }
+.admin-app .browser-window { min-width:0; min-height:0; }
+.admin-app .admin-preview-frame { border:0; width:100%; height:100%; min-height:0; background:#fff9fb; }
 .admin-app .editor-header { scroll-margin-top:20px; }
 .admin-app .toolbar-nav { gap:0; }
 .admin-app .toolbar-tab { white-space:nowrap; }
 .admin-app .editor-group { scroll-margin-top:16px; }
-.admin-app .site-canvas { padding:0; flex:1; overflow:hidden; }
+.admin-app .site-canvas { padding:0; flex:1; min-height:0; overflow:hidden; }
 .admin-app .preview-pane iframe { display:block; }
-@media (max-width: 1020px) { .admin-app .editor-pane { max-height:none; } .admin-app .preview-pane { min-height:600px; } .admin-app .preview-stage { min-height:560px; } .admin-app .admin-preview-frame { min-height:500px; } }
-@media (max-width: 600px) { .admin-app .topbar { height:auto; min-height:60px; flex-wrap:wrap; padding:12px 16px; } .admin-app .topbar-actions { gap:8px; } .admin-app .preview-pane { min-height:520px; padding:12px; } .admin-app .preview-stage { padding:10px; min-height:480px; } .admin-app .admin-preview-frame { min-height:440px; } }
+@media (max-width: 1020px) { .admin-app .editor-pane { max-height:none; } .admin-app .preview-pane { min-height:0; } }
+@media (max-width: 600px) { .admin-app .topbar { height:auto; min-height:60px; flex-wrap:wrap; padding:12px 16px; } .admin-app .topbar-actions { gap:8px; } .admin-app .preview-pane { min-height:0; padding:12px; } }
 body:has(.admin-app) .contour-item,
 body:has(.admin-app) .pointer-accent,
 body:has(.admin-app) .pointer-anchor { display: none !important; }
