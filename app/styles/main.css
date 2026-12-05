@@ -952,6 +952,9 @@ main > section,
   background: #ffffff;
 }
 
+.browser-visual-link { cursor: pointer; }
+.browser-visual-link:focus-visible { outline: 4px solid var(--accent); outline-offset: 4px; }
+
 .iframe-scaler {
   position: absolute;
   top: 0;

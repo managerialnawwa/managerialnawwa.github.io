@@ -147,13 +147,19 @@ export default function ShowcaseSection() {
                 </div>
 
                 {site.previewImage ? (
-                  <div className="browser-visual">
+                  <a
+                    className="browser-visual browser-visual-link"
+                    href={site.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Buka website ${site.title}`}
+                  >
                     <img
                       src={site.previewImage}
                       alt={`Tampilan beranda ${site.title}`}
                       loading="lazy"
                     />
-                  </div>
+                  </a>
                 ) : (
                   <DesktopLiveIframe
                     url={site.url}
