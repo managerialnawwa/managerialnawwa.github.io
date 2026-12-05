@@ -227,7 +227,7 @@ export const showcaseSites: ShowcaseSite[] = [
     description:
       "Platform konferensi kepemudaan internasional yang dikelola Youth Ranger Indonesia bersama mitra regional. Nawwa turut mengawal tata kelola program dalam perannya sebagai CEO Governance.",
     note: "Platform resmi International Youth Potential Summit.",
-    previewImage: publicAsset("/assets/iyps-og-card.svg"),
+    previewImage: publicAsset("/assets/iyps-homepage-preview.png"),
     links: [{ href: "https://www.iyps-yri.org/about", label: "Kunjungi website IYPS ↗" }],
   },
 ];
