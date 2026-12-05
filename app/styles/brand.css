@@ -36,7 +36,7 @@ body { background: var(--paper); }
 .hero-visual { align-self: stretch; align-items: center; }
 .portrait-stage { width: min(400px, 100%); padding-bottom: 0; transform: none; }
 .portrait-frame { border: 5px solid white; border-radius: 24px; background: white; box-shadow: 12px 12px 0 var(--accent), 0 0 0 2px var(--ink); aspect-ratio: 4 / 5; }
-.portrait-frame img { object-fit: cover; object-position: 60% center; }
+.portrait-frame img { object-fit: cover; object-position: center; transform: scale(1.12) translateX(5%); }
 .portrait-plaque { position: relative; left: auto; right: auto; bottom: auto; margin: -24px 18px 0; background: white; color: var(--ink); border: 2px solid var(--ink); border-radius: 15px; box-shadow: 4px 5px 0 var(--ink); transform: none; }
 .plaque-label { color: var(--accent); font-size: 13px; }
 .portrait-plaque strong { color: var(--ink); font-weight: 700; }
