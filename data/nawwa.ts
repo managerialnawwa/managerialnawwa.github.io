@@ -1,3 +1,5 @@
+import { publicAsset } from "@/data/assets";
+
 export type VentureId = "nexthour" | "yri" | "mutawwifmu" | "youtz";
 
 export interface VentureStory {
@@ -191,7 +193,7 @@ export const showcaseSites: ShowcaseSite[] = [
     description:
       "Portal resmi organisasi kepemudaan nasional tempat saya mengawal tata kelola program, kolaborasi kementerian (Kemenpora & Kemenpar), serta gerakan sosial bersama Dompet Dhuafa.",
     note: "Tangkapan layar beranda resmi youthrangerindonesia.com.",
-    previewImage: "/assets/youthrangerindonesia-preview.jpg",
+    previewImage: publicAsset("/assets/youthrangerindonesia-preview.jpg"),
     links: [
       { href: "https://youthrangerindonesia.com", label: "Kunjungi youthrangerindonesia.com ↗" },
       { href: "https://www.iyps-yri.org/about", label: "Lihat Platform IYPS ↗" },
@@ -225,7 +227,7 @@ export const showcaseSites: ShowcaseSite[] = [
     description:
       "Platform konferensi kepemudaan internasional yang dikelola Youth Ranger Indonesia bersama mitra regional. Nawwa turut mengawal tata kelola program dalam perannya sebagai CEO Governance.",
     note: "Platform resmi International Youth Potential Summit.",
-    previewImage: "/assets/iyps-og-card.svg",
+    previewImage: publicAsset("/assets/iyps-og-card.svg"),
     links: [{ href: "https://www.iyps-yri.org/about", label: "Kunjungi website IYPS ↗" }],
   },
 ];
@@ -274,7 +276,7 @@ export const mediaHighlights = [
     date: "13 Oktober 2025",
     title: "Cerita Nawwa lulus dari UNJ dan langsung menjalankan peran manajerial",
     summary: "Liputan tentang manajemen waktu, pengalaman kerja, dan peran kepemimpinan Nawwa setelah lulus.",
-    image: "/assets/media-detik.jpg",
+    image: publicAsset("/assets/media-detik.jpg"),
     imageAlt: "Potret Nawwa pada liputan detikEdu",
     url: "https://www.detik.com/edu/edutainment/d-8158287/cerita-wisudawan-terbaik-unj-lulus-langsung-jadi-manager-apa-tipsnya/amp",
   },
@@ -283,7 +285,7 @@ export const mediaHighlights = [
     date: "23 Desember 2025",
     title: "Youth Ranger Indonesia salurkan donasi untuk Sumatra",
     summary: "Dompet Dhuafa meliput penyaluran Rp128.691.799 oleh YRI dan peran Nawwa sebagai CEO Representative Governance.",
-    image: "/assets/media-dompet-dhuafa.jpg",
+    image: publicAsset("/assets/media-dompet-dhuafa.jpg"),
     imageAlt: "Tim Youth Ranger Indonesia bersama Dompet Dhuafa menunjukkan donasi untuk Sumatra",
     url: "https://www.dompetdhuafa.org/youth-ranger-indonesia-bergerak-bareng-dompet-dhuafa-salurkan-donasi-untuk-sumatra/",
   },
@@ -292,7 +294,7 @@ export const mediaHighlights = [
     date: "7 Oktober 2025",
     title: "Dhiya Nawwariyah: disiplin waktu di tengah kuliah dan aktivitas organisasi",
     summary: "UNJ mengulas perjalanan Nawwa membagi waktu antara studi, pekerjaan, dan kegiatan sosial.",
-    image: "/assets/media-unj.jpg",
+    image: publicAsset("/assets/media-unj.jpg"),
     imageAlt: "Nawwa saat wisuda Universitas Negeri Jakarta",
     url: "https://unj.ac.id/dhiya-nawwariyah-wisudawati-terbaik-fish-unj-2025-yang-terapkan-disiplin-waktu-dan-tekad-belajar-yang-kokoh/",
   },

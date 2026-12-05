@@ -8,6 +8,7 @@ import { profile } from "@/data/nawwa";
 import "./styles/tokens.css";
 import "./styles/main.css";
 import "./styles/brand.css";
+import { publicAsset } from "@/data/assets";
 
 const baloo = Baloo_2({
   subsets: ["latin"],
@@ -25,7 +26,7 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   title: `${profile.name} | Managerial & Executive Portfolio`,
   description: profile.tagline,
-  icons: { icon: "/assets/favicon.svg" },
+  icons: { icon: publicAsset("/assets/favicon.svg") },
 };
 
 export const viewport: Viewport = {

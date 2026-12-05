@@ -1,5 +1,6 @@
 import BrandEmblem from "@/components/BrandEmblem";
 import { profile, ventures } from "@/data/nawwa";
+import { publicAsset } from "@/data/assets";
 
 const roles = ["Managerial", "Executive Leader", "Creative Strategist", "Entrepreneur"];
 
@@ -19,7 +20,7 @@ export default function HeroSection() {
           <p className="hero-kicker">PORTOFOLIO · NAWWARIYAH DHIYA</p>
           <div className="hero-logo-wrap">
             <h1 id="hero-title" className="hero-wordmark">
-              <img src="/assets/managerial-nawwa-wordmark.png" alt="Managerial Nawwa" width={1881} height={836} />
+              <img src={publicAsset("/assets/managerial-nawwa-wordmark.png")} alt="Managerial Nawwa" width={1881} height={836} />
             </h1>
           </div>
           <p className="hero-role">{profile.name}, S.Tr.I.Kom</p>
@@ -34,7 +35,7 @@ export default function HeroSection() {
         </div>
         <div className="hero-visual">
           <div className="portrait-stage">
-            <div className="portrait-frame"><img src="/assets/nawwa-studio-portrait.png" alt={`Potret ${profile.name}`} width={1080} height={1350} /></div>
+            <div className="portrait-frame"><img src={publicAsset("/assets/nawwa-studio-portrait.png")} alt={`Potret ${profile.name}`} width={1080} height={1350} /></div>
             <div className="portrait-plaque"><span className="plaque-label">MANAGERIAL</span><strong>{profile.name}, S.Tr.I.Kom</strong></div>
           </div>
         </div>

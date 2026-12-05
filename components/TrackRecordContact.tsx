@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { additionalPress, ledgerRecords, mediaHighlights, profile } from "@/data/nawwa";
 import BrandStickers from "@/components/BrandStickers";
+import { publicAsset } from "@/data/assets";
 
 export default function TrackRecordContact() {
   const [copied, setCopied] = useState(false);
@@ -60,7 +61,7 @@ export default function TrackRecordContact() {
           <article className="academic-feature">
             <div className="academic-photo">
               <img
-                src="/assets/nawwa-unj.jpeg"
+                src={publicAsset("/assets/nawwa-unj.jpeg")}
                 alt="Dhiya Nawwariyah menerima penghargaan Wisudawati Terbaik FISH UNJ 2025"
                 width={1066}
                 height={947}

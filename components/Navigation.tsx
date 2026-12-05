@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { publicAsset } from "@/data/assets";
 
 const navLinks = [
   { id: "profil", label: "Profil" },
@@ -39,7 +40,7 @@ export default function Navigation() {
     <header className="site-header">
       <div className="container header-inner">
         <a className="brand" href="#top" aria-label="Nawwariyah Dhiya, kembali ke atas">
-          <img src="/assets/managerial-nawwa-wordmark.png" alt="" width={1881} height={836} />
+          <img src={publicAsset("/assets/managerial-nawwa-wordmark.png")} alt="" width={1881} height={836} />
         </a>
         <nav className="desktop-nav" aria-label="Navigasi utama">
           {navLinks.map((item) => (
