@@ -1,32 +1,79 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState, useId } from "react";
 import Link from "next/link";
 import { useSiteContent } from "@/components/SiteContentProvider";
 import { cloneSiteContent, normalizeSiteContent, siteSections, type SiteContent } from "@/data/siteContent";
 import "./juice.css";
 
-type EditorTab = "konten" | "urutan" | "tautan" | "berita" | "tampilan";
+type EditorTab = "konten" | "urutan" | "tautan" | "berita";
 const tabMeta: { id: EditorTab; target: string; label: string; icon: string }[] = [
   { id: "konten", target: "sec-konten", label: "Konten", icon: "M3 10.5 12 3l9 7.5M5 9.5V20h14V9.5" },
   { id: "urutan", target: "sec-urutan", label: "Urutan", icon: "M3 4h18v16H3zM9 4v16" },
   { id: "tautan", target: "sec-tautan", label: "Website", icon: "M10 13a5 5 0 0 0 7.1 0l3-3A5 5 0 0 0 13 2.9l-1.7 1.7M14 11a5 5 0 0 0-7.1 0l-3 3A5 5 0 0 0 11 21.1l1.7-1.7" },
   { id: "berita", target: "sec-berita", label: "Berita", icon: "M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h6" },
-  { id: "tampilan", target: "sec-tampilan", label: "Tampilan", icon: "M12 3v18M3 12h18" },
 ];
 const adminApi = "https://managerialnawwa-admin-api.vercel.app/api/github";
 type GithubConnection = { accessToken: string; refreshToken: string; expiresAt: number; refreshExpiresAt: number; login: string };
 
+const fieldLabels: Record<string, string> = {
+  year: "Tahun", category: "Kategori", title: "Judul", detail: "Keterangan", outlet: "Sumber berita", date: "Tanggal",
+  summary: "Ringkasan", image: "Tautan gambar", imageAlt: "Deskripsi gambar", url: "Tautan berita", value: "Angka sorotan", label: "Keterangan singkat",
+  organization: "Nama organisasi", role: "Jabatan", period: "Periode", headline: "Judul peran", inCharge: "Tanggung jawab (satu per baris)",
+  storyChallenge: "Tantangan", storyExecution: "Langkah yang dilakukan", impact: "Dampak", website: "Website organisasi", websiteLabel: "Teks tautan website",
+  profileUrl: "Tautan profil tambahan", profileLabel: "Teks tautan tambahan", address: "Alamat website", description: "Deskripsi", note: "Catatan preview",
+  previewImage: "Gambar pratinjau", links: "Tautan tambahan", href: "Alamat tautan", id: "ID bagian", index: "Nomor urutan", accent: "Warna kartu",
+};
+const internalFields = new Set(["id", "index", "accent"]);
+const sectionCopyLabels: Record<string, string> = {
+  heroKicker: "Teks kecil di atas judul utama", heroRoleSuffix: "Gelar setelah nama", heroPrimaryAction: "Tombol utama", heroSecondaryAction: "Tombol kedua",
+  manifestoTitle: "Judul bagian Profil", manifestoEyebrow: "Label kecil bagian Profil", venturesEyebrow: "Label kecil bagian Peran",
+  venturesTitle: "Judul bagian Peran", venturesDescription: "Pengantar bagian Peran", showcaseEyebrow: "Label kecil bagian Website",
+  showcaseTitle: "Judul bagian Website", showcaseDescription: "Pengantar bagian Website", recordsEyebrow: "Label kecil bagian Rekam Jejak",
+  recordsTitle: "Judul bagian Rekam Jejak", mediaEyebrow: "Label kecil bagian Berita", mediaTitle: "Judul bagian Berita",
+  mediaDescription: "Pengantar bagian Berita", contactEyebrow: "Label kecil bagian Kontak", contactTitle: "Judul bagian Kontak",
+  contactDescription: "Pengantar bagian Kontak", academicFeatureTitle: "Judul sorotan pendidikan", academicFeatureDescription: "Keterangan sorotan pendidikan",
+  academicNoteEyebrow: "Label kecil catatan profil", academicNoteTitle: "Judul catatan profil", academicNoteDescription: "Keterangan catatan profil",
+};
+
 function Field({ label, value, onChange, rows = 1, hint }: { label: string; value: string; onChange: (value: string) => void; rows?: number; hint?: string }) {
-  return <div className="field-box"><label>{label}</label>{rows > 1 ? <textarea rows={rows} value={value} onChange={(event) => onChange(event.target.value)} /> : <input type="text" value={value} onChange={(event) => onChange(event.target.value)} />}{hint && <div className="field-hint">{hint}</div>}</div>;
+  const id = useId();
+  return <div className="field-box"><label htmlFor={id}>{label}</label>{rows > 1 ? <textarea id={id} rows={rows} value={value} onChange={(event) => onChange(event.target.value)} /> : <input id={id} type="text" value={value} onChange={(event) => onChange(event.target.value)} />}{hint && <div className="field-hint">{hint}</div>}</div>;
 }
 
-function JsonEditor({ title, value, onChange, help }: { title: string; value: unknown; onChange: (next: unknown) => void; help: string }) {
-  const serialized = useMemo(() => JSON.stringify(value, null, 2), [value]);
-  const [text, setText] = useState(serialized);
-  const [error, setError] = useState("");
-  useEffect(() => { setText(serialized); setError(""); }, [serialized]);
-  return <details className="editor-group json-editor"><summary className="group-label"><span>{title}</span></summary><p className="editor-help">{help}</p><div className="field-box"><label>{title} · JSON</label><textarea rows={12} spellCheck={false} value={text} onChange={(event) => { const next = event.target.value; setText(next); try { const parsed = JSON.parse(next); onChange(parsed); setError(""); } catch { setError("Periksa format JSON; perubahan diterapkan setelah format valid."); } }} /></div>{error && <div className="admin-notice is-error" role="status">{error}</div>}</details>;
+function makeBlank(value: unknown): unknown {
+  if (Array.isArray(value)) return value.length && typeof value[0] === "object" ? [makeBlank(value[0])] : [""];
+  if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, internalFields.has(key) ? item : makeBlank(item)]));
+  return typeof value === "string" ? "" : value;
+}
+
+function FriendlyListEditor({ title, value, onChange, help }: { title: string; value: unknown; onChange: (next: unknown[]) => void; help: string }) {
+  const items = Array.isArray(value) ? value : [];
+  const updateItem = (index: number, next: unknown) => onChange(items.map((item, itemIndex) => itemIndex === index ? next : item));
+  const moveItem = (index: number, offset: number) => { const next = [...items]; const target = index + offset; if (target >= 0 && target < next.length) [next[index], next[target]] = [next[target], next[index]]; onChange(next); };
+  const addItem = () => {
+    const blank = items.length ? makeBlank(items[0]) : "";
+    if (blank && typeof blank === "object" && !Array.isArray(blank)) {
+      const record = { ...(blank as Record<string, unknown>) };
+      if (typeof record.id === "string") record.id = `custom-${Date.now()}`;
+      if (typeof record.index === "string") record.index = String(items.length + 1).padStart(2, "0");
+      onChange([...items, record]);
+      return;
+    }
+    onChange([...items, blank]);
+  };
+  return <section className="editor-group friendly-list"><div className="group-label"><span>{title}</span></div><p className="editor-help">{help}</p>
+    {items.map((item, index) => <article className="friendly-card" key={index}><header className="friendly-card-head"><strong>{typeof item === "string" ? `${title} ${index + 1}` : String((item as Record<string, unknown>).title || (item as Record<string, unknown>).organization || (item as Record<string, unknown>).outlet || `${title} ${index + 1}`)}</strong><div className="friendly-card-actions"><button type="button" className="small-action" disabled={index === 0} onClick={() => moveItem(index, -1)} aria-label={`Pindahkan item ${index + 1} ke atas`}>↑</button><button type="button" className="small-action" disabled={index === items.length - 1} onClick={() => moveItem(index, 1)} aria-label={`Pindahkan item ${index + 1} ke bawah`}>↓</button><button type="button" className="small-action" onClick={() => { if (window.confirm(`Hapus item “${typeof item === "string" ? item : String((item as Record<string, unknown>).title || (item as Record<string, unknown>).organization || title)}”?`)) onChange(items.filter((_, itemIndex) => itemIndex !== index)); }}>Hapus</button></div></header>
+      {typeof item === "string" ? <Field label="Teks" value={item} onChange={(text) => updateItem(index, text)} /> : <div className="friendly-fields">{Object.entries(item as Record<string, unknown>).filter(([key]) => !internalFields.has(key)).map(([key, fieldValue]) => {
+        const label = fieldLabels[key] || key;
+        if (Array.isArray(fieldValue) && fieldValue.every((entry) => typeof entry === "string")) return <Field key={key} label={label} value={fieldValue.join("\n")} hint="Tulis satu item per baris." rows={3} onChange={(text) => updateItem(index, { ...(item as object), [key]: text.split("\n").filter(Boolean) })} />;
+        if (Array.isArray(fieldValue)) return <div className="nested-list" key={key}><p className="editor-help">{label}</p>{fieldValue.map((nested, nestedIndex) => <div className="nested-item" key={nestedIndex}>{Object.entries(nested as Record<string, unknown>).map(([nestedKey, nestedValue]) => <Field key={nestedKey} label={fieldLabels[nestedKey] || nestedKey} value={String(nestedValue ?? "")} onChange={(text) => updateItem(index, { ...(item as object), [key]: fieldValue.map((entry, entryIndex) => entryIndex === nestedIndex ? { ...(entry as object), [nestedKey]: text } : entry) })} />)}<button type="button" className="small-action" onClick={() => updateItem(index, { ...(item as object), [key]: fieldValue.filter((_, entryIndex) => entryIndex !== nestedIndex) })}>Hapus tautan</button></div>)}<button type="button" className="small-action" onClick={() => updateItem(index, { ...(item as object), [key]: [...fieldValue, fieldValue.length ? makeBlank(fieldValue[0]) : { href: "", label: "" }] })}>Tambah tautan</button></div>;
+        const rows = /description|summary|detail|headline|execution|challenge|impact|note|inCharge/i.test(key) ? 3 : 1;
+        return <Field key={key} label={label} value={String(fieldValue ?? "")} rows={rows} onChange={(text) => updateItem(index, { ...(item as object), [key]: text })} />;
+      })}</div>}
+    </article>)}
+    <button type="button" className="small-action" onClick={addItem}>+ Tambah {title.toLowerCase()}</button>
+  </section>;
 }
 
 function move<T>(list: T[], index: number, offset: number) {
@@ -218,7 +265,7 @@ export default function AdminEditor() {
     <header className="topbar">
       <Link href="/" className="brand" aria-label="Kembali ke Managerial Nawwa"><div className="brand-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 19V5L18 19V5" stroke="#ffffff" strokeWidth="2.4" /></svg></div><div className="brand-text"><strong>Managerial</strong><span>Nawwa</span></div></Link>
       <nav className="toolbar-nav" aria-label="Kategori editor">{tabMeta.map((tab, index) => <span key={tab.id} style={{ display: "contents" }}>{index > 0 && <span className="toolbar-sep" aria-hidden="true" />}<button type="button" className={`toolbar-tab ${activeTab === tab.id ? "is-active" : ""}`} onClick={() => setTab(tab.id, tab.target)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={tab.icon} /></svg>{tab.label}</button></span>)}</nav>
-      <div className="topbar-actions"><div className="status-pill"><span className={`status-dot ${dirty ? "" : "is-saved"}`} /><span>{connection ? `@${connection.login}` : dirty ? "Draf tersimpan" : "Belum terhubung"}</span></div><button type="button" className="preview-toggle" aria-pressed={previewActive} onClick={() => setPreviewActive((value) => !value)}><span className="switch-track"><span className="switch-knob" /></span><span>Pratinjau</span></button><button type="button" className="btn-publish" onClick={publish} disabled={publishing}>{publishing ? "Mengunggah…" : "Publish"}</button></div>
+      <div className="topbar-actions"><div className="status-pill"><span className={`status-dot ${dirty ? "" : "is-saved"}`} /><span>{dirty ? "Draf tersimpan" : "Tidak ada perubahan"}</span></div><button type="button" className="preview-toggle" aria-pressed={previewActive} onClick={() => setPreviewActive((value) => !value)}><span className="switch-track"><span className="switch-knob" /></span><span>Pratinjau</span></button><button type="button" className="btn-publish" onClick={publish} disabled={publishing || !dirty}>{publishing ? "Mengunggah…" : "Terbitkan perubahan"}</button></div>
     </header>
     <main className="workspace">
       <section className="editor-pane" aria-label="Editor konten">
@@ -234,7 +281,7 @@ export default function AdminEditor() {
           <Field label="Headline profesional" value={draft.profile.headline} onChange={(value) => updateProfile("headline", value)} />
           <Field label="Tautan website utama" value={draft.profile.siteUrl} onChange={(value) => updateProfile("siteUrl", value)} />
           <Field label="Deskripsi utama" value={draft.profile.tagline} onChange={(value) => updateProfile("tagline", value)} rows={3} />
-          <Field label="Foto profil · URL atau path /assets/..." value={draft.profilePhoto} onChange={(value) => updateDraft((current) => ({ ...current, profilePhoto: value }))} />
+          <Field label="Foto profil" hint="Tempel tautan gambar. Untuk gambar yang sudah ada di situs, gunakan alamat file gambar tersebut." value={draft.profilePhoto} onChange={(value) => updateDraft((current) => ({ ...current, profilePhoto: value }))} />
           <Field label="Email" value={draft.profile.email} onChange={(value) => updateProfile("email", value)} />
           <Field label="Nomor telepon" value={draft.profile.phone} onChange={(value) => updateProfile("phone", value)} />
           <Field label="Tautan WhatsApp" value={draft.profile.phoneHref} onChange={(value) => updateProfile("phoneHref", value)} />
@@ -244,25 +291,23 @@ export default function AdminEditor() {
           <Field label="Detail kredensial akademik" value={draft.profile.credentialDetail} onChange={(value) => updateProfile("credentialDetail", value)} />
           <div className="editor-divider" />
           <p className="group-label"><span>Judul &amp; deskripsi bagian</span></p>
-          {(Object.keys(draft.sectionCopy).filter((key) => key !== "heroRoles") as Exclude<keyof SiteContent["sectionCopy"], "heroRoles">[]).map((key) => <Field key={key} label={String(key)} value={draft.sectionCopy[key]} onChange={(value) => updateCopy(key, value)} rows={draft.sectionCopy[key].length > 80 ? 3 : 1} />)}
+          {(Object.keys(draft.sectionCopy).filter((key) => key !== "heroRoles") as Exclude<keyof SiteContent["sectionCopy"], "heroRoles">[]).map((key) => <Field key={key} label={sectionCopyLabels[key] || String(key)} value={draft.sectionCopy[key]} onChange={(value) => updateCopy(key, value)} rows={draft.sectionCopy[key].length > 80 ? 3 : 1} />)}
           <Field label="Pernyataan profil" value={draft.manifestoText} onChange={(value) => updateDraft((current) => ({ ...current, manifestoText: value }))} rows={4} />
-          <JsonEditor title="Peran pada headline" value={draft.sectionCopy.heroRoles} onChange={(value) => updateDraft((current) => ({ ...current, sectionCopy: { ...current.sectionCopy, heroRoles: value as string[] } }))} help="Daftar peran yang tampil pada area utama beranda." />
-          <JsonEditor title="Sorotan angka di profil" value={draft.heroHighlights} onChange={(value) => updateArray("heroHighlights", value)} help="Daftar sorotan profil. Atur value dan label; urutan item mengikuti urutan JSON." />
-          <JsonEditor title="Pilar kepemimpinan" value={draft.leadershipPillars} onChange={(value) => updateArray("leadershipPillars", value)} help="Daftar teks yang berjalan pada pita pilar." />
+          <FriendlyListEditor title="Peran di judul utama" value={draft.sectionCopy.heroRoles} onChange={(value) => updateDraft((current) => ({ ...current, sectionCopy: { ...current.sectionCopy, heroRoles: value as string[] } }))} help="Tulis peran yang ingin ditampilkan di bagian atas halaman." />
+          <FriendlyListEditor title="Sorotan profil" value={draft.heroHighlights} onChange={(value) => updateArray("heroHighlights", value)} help="Angka dan keterangan singkat yang tampil di profil." />
+          <FriendlyListEditor title="Pilar kepemimpinan" value={draft.leadershipPillars} onChange={(value) => updateArray("leadershipPillars", value)} help="Poin yang menjelaskan fokus kepemimpinan." />
 
           <div className="editor-divider" />
           <div className="editor-group" id="sec-urutan"><p className="group-label"><span>Urutan bagian halaman</span></p><p className="editor-help">Gunakan panah untuk mengatur posisi. Matikan centang untuk menyembunyikan bagian dari halaman publik.</p><div className="order-list">{draft.sectionOrder.map((id, index) => { const section = siteSections.find((item) => item.id === id); if (!section) return null; const hidden = draft.hiddenSections.includes(id); return <div className="order-item" key={id}><div className="order-item-left"><span className="order-num">{String(index + 1).padStart(2, "0")}</span><span>{section.label}</span></div><label className="check-row" title="Tampilkan bagian"><input type="checkbox" checked={!hidden} onChange={(event) => updateDraft((current) => ({ ...current, hiddenSections: event.target.checked ? current.hiddenSections.filter((item) => item !== id) : [...current.hiddenSections, id] }))} /><span className="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="20 6 9 17 4 12" /></svg></span><span className="hidden-label">Tampil</span></label><div className="order-btns"><button className="icon-btn" disabled={index === 0} onClick={() => updateDraft((current) => ({ ...current, sectionOrder: move(current.sectionOrder, index, -1) }))} aria-label="Naikkan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75"><polyline points="18 15 12 9 6 15" /></svg></button><button className="icon-btn" disabled={index === draft.sectionOrder.length - 1} onClick={() => updateDraft((current) => ({ ...current, sectionOrder: move(current.sectionOrder, index, 1) }))} aria-label="Turunkan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75"><polyline points="6 9 12 15 18 9" /></svg></button></div></div>; })}</div></div>
 
           <div className="editor-divider" />
-          <div className="editor-group" id="sec-tautan"><p className="group-label"><span>Website &amp; entitas</span></p><JsonEditor title="Peran dan entitas" value={draft.ventures} onChange={(value) => updateArray("ventures", value)} help="Edit judul, peran, deskripsi, tautan, tanggung jawab, dan urutan entitas. Setiap objek adalah satu kartu peran." /><JsonEditor title="Daftar website" value={draft.showcaseSites} onChange={(value) => updateArray("showcaseSites", value)} help="Edit nama, alamat, URL, deskripsi, gambar preview, dan tautan. Setiap objek tampil sebagai satu website." /></div>
+          <div className="editor-group" id="sec-tautan"><p className="group-label"><span>Website &amp; entitas</span></p><FriendlyListEditor title="Peran dan organisasi" value={draft.ventures} onChange={(value) => updateArray("ventures", value)} help="Ubah informasi tiap jabatan dan organisasi. Gunakan panah untuk mengatur urutan." /><FriendlyListEditor title="Website yang ditampilkan" value={draft.showcaseSites} onChange={(value) => updateArray("showcaseSites", value)} help="Ubah nama website, deskripsi, gambar, dan tautan yang muncul di halaman." /></div>
 
           <div className="editor-divider" />
-          <div className="editor-group" id="sec-berita"><p className="group-label"><span>Rekam jejak &amp; berita</span></p><JsonEditor title="Pendidikan dan penghargaan" value={draft.ledgerRecords} onChange={(value) => updateArray("ledgerRecords", value)} help="Edit daftar rekam jejak, tahun, kategori, dan keterangan." /><JsonEditor title="Berita yang disorot" value={draft.mediaHighlights} onChange={(value) => updateArray("mediaHighlights", value)} help="Edit berita yang tampil pada kartu Sorotan Media, termasuk judul, media, tanggal, gambar, ringkasan, dan URL. Urutan mengikuti daftar ini." /><JsonEditor title="Tautan liputan lainnya" value={draft.additionalPress} onChange={(value) => updateArray("additionalPress", value)} help="Edit tautan tambahan yang muncul di bawah tiga kartu sorotan." /></div>
+          <div className="editor-group" id="sec-berita"><p className="group-label"><span>Rekam jejak &amp; berita</span></p><FriendlyListEditor title="Pendidikan dan penghargaan" value={draft.ledgerRecords} onChange={(value) => updateArray("ledgerRecords", value)} help="Tambah atau ubah pendidikan, penghargaan, tahun, dan keterangannya." /><FriendlyListEditor title="Berita utama" value={draft.mediaHighlights} onChange={(value) => updateArray("mediaHighlights", value)} help="Tiga berita pertama tampil sebagai sorotan. Atur urutannya dengan tombol panah." /><FriendlyListEditor title="Berita lainnya" value={draft.additionalPress} onChange={(value) => updateArray("additionalPress", value)} help="Tautan ini muncul di bawah tiga berita utama." /></div>
 
           <div className="editor-divider" />
-          <div className="editor-group" id="sec-tampilan"><p className="group-label"><span>Warna situs</span></p>{(Object.keys(draft.appearance) as (keyof SiteContent["appearance"])[]).map((key) => <div className="field-box" key={key}><label>{key}</label><input type="color" value={draft.appearance[key]} onChange={(event) => updateDraft((current) => ({ ...current, appearance: { ...current.appearance, [key]: event.target.value } }))} /></div>)}</div>
-          <div className="editor-divider" />
-          <div className="editor-group"><p className="group-label"><span>File data</span></p><div className="json-row-actions"><button className="small-action" onClick={() => { const blob = new Blob([JSON.stringify(draft, null, 2)], { type: "application/json" }); const link = document.createElement("a"); link.href = URL.createObjectURL(blob); link.download = "site-content.json"; link.click(); URL.revokeObjectURL(link.href); }}>Unduh JSON</button><button className="small-action" onClick={resetDraft}>Buang draf</button></div><label className="small-action" style={{ display: "inline-block", cursor: "pointer" }}>Impor JSON<input type="file" accept="application/json,.json" hidden onChange={async (event) => { const input = event.currentTarget; const file = input.files?.[0]; if (!file) return; try { const parsed = JSON.parse(await file.text()); updateDraft(() => normalizeSiteContent(parsed)); } catch { setMessage("File JSON tidak valid."); setNoticeType("error"); } input.value = ""; }} /></label></div>
+          <div className="editor-group"><p className="group-label"><span>Perubahan</span></p><p className="editor-help">Draf tersimpan otomatis di browser ini. Terbitkan perubahan jika pratinjau sudah sesuai.</p><button type="button" className="small-action" disabled={!dirty} onClick={() => { if (window.confirm("Batalkan semua perubahan dan kembali ke versi yang sudah terbit?")) resetDraft(); }}>Batalkan perubahan</button></div>
         </div>
       </section>
       <section className="preview-pane" aria-label="Pratinjau situs"><div className="preview-stage"><div className={`browser-window ${previewActive ? "" : "is-paused"}`}><div className="browser-bar"><div className="browser-dots" aria-hidden="true"><span /><span /><span /></div><div className="browser-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75"><circle cx="12" cy="12" r="9" /><line x1="3" y1="12" x2="21" y2="12" /></svg><span>managerialnawwa.github.io</span></div><div className="browser-spacer" /></div><div className="site-canvas"><iframe id="sitePreview" className="admin-preview-frame" src="/?preview=admin" title="Pratinjau langsung Managerial Nawwa" /></div></div></div></section>
