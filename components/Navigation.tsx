@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { publicAsset } from "@/data/assets";
+import { useSiteContent } from "@/components/SiteContentProvider";
 
 const navLinks = [
   { id: "profil", label: "Profil" },
@@ -13,9 +14,13 @@ const navLinks = [
 ] as const;
 
 export default function Navigation() {
+  const { sectionOrder, hiddenSections } = useSiteContent();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("profil");
   const reduce = useReducedMotion();
+  const visibleNavLinks = useMemo(() => navLinks
+    .filter((item) => !hiddenSections.includes(item.id))
+    .sort((a, b) => sectionOrder.indexOf(a.id) - sectionOrder.indexOf(b.id)), [hiddenSections, sectionOrder]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -28,13 +33,13 @@ export default function Navigation() {
       { rootMargin: "-20% 0px -60% 0px" },
     );
 
-    navLinks.forEach(({ id }) => {
+    visibleNavLinks.forEach(({ id }) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     });
 
     return () => observer.disconnect();
-  }, []);
+  }, [visibleNavLinks]);
 
   return (
     <header className="site-header">
@@ -43,7 +48,7 @@ export default function Navigation() {
           <img src={publicAsset("/assets/managerial-nawwa-wordmark.png")} alt="" width={1881} height={836} />
         </a>
         <nav className="desktop-nav" aria-label="Navigasi utama">
-          {navLinks.map((item) => (
+          {visibleNavLinks.map((item) => (
             <a
               key={item.id}
               href={`#${item.id}`}
@@ -72,7 +77,7 @@ export default function Navigation() {
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22 }}
           >
-            {navLinks.map((item) => (
+            {visibleNavLinks.map((item) => (
               <a key={item.id} href={`#${item.id}`} onClick={() => setOpen(false)}>
                 {item.label}
               </a>

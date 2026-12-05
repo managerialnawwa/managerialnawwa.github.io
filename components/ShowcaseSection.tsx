@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { showcaseSites } from "@/data/nawwa";
+import { useSiteContent } from "@/components/SiteContentProvider";
 
 const DESKTOP_VIEWPORT_WIDTH = 1520;
 const DESKTOP_VIEWPORT_HEIGHT = 950; // 16:10 ratio
@@ -114,6 +114,7 @@ function DesktopLiveIframe({
 }
 
 export default function ShowcaseSection() {
+  const { showcaseSites, sectionCopy } = useSiteContent();
   return (
     <section
       className="section showcase-section"
@@ -123,12 +124,10 @@ export default function ShowcaseSection() {
       <div className="container">
         <div className="section-heading">
           <div>
-            <p className="eyebrow">Connected Platforms</p>
-            <h2 id="portofolio-title">Platform resmi yang saya kelola bersama tim.</h2>
+            <p className="eyebrow">{sectionCopy.showcaseEyebrow}</p>
+            <h2 id="portofolio-title">{sectionCopy.showcaseTitle}</h2>
           </div>
-          <p className="section-subcopy">
-            Jelajahi langsung halaman web dan kanal publikasi organisasi tempat saya bertugas.
-          </p>
+          <p className="section-subcopy">{sectionCopy.showcaseDescription}</p>
         </div>
 
         <div className="showcase-rows">

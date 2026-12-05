@@ -1,6 +1,7 @@
-import { heroHighlights, leadershipPillars, manifestoText } from "@/data/nawwa";
+import { useSiteContent } from "@/components/SiteContentProvider";
 
 export default function ManifestoBand() {
+  const { heroHighlights, leadershipPillars, manifestoText, sectionCopy } = useSiteContent();
   const words = manifestoText.split(" ");
   const ribbonItems = [...leadershipPillars, ...leadershipPillars];
 
@@ -17,8 +18,8 @@ export default function ManifestoBand() {
 
       <div className="container manifesto-section">
         <div>
-          <p className="eyebrow">Managerial Philosophy</p>
-          <h2 id="profil-title">Bagaimana saya memegang kendali dan menggerakkan organisasi.</h2>
+          <p className="eyebrow">{sectionCopy.manifestoEyebrow}</p>
+          <h2 id="profil-title">{sectionCopy.manifestoTitle}</h2>
         </div>
         <p className="manifesto-copy manifesto-words">
           {words.map((word, index) => (

@@ -5,7 +5,8 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import BrandEmblem from "@/components/BrandEmblem";
-import { ventures, type VentureStory } from "@/data/nawwa";
+import type { VentureStory } from "@/data/nawwa";
+import { useSiteContent } from "@/components/SiteContentProvider";
 
 const categories = [
   "Semua peran",
@@ -15,6 +16,7 @@ const categories = [
 ] as const;
 
 export default function VenturesSection() {
+  const { ventures, sectionCopy } = useSiteContent();
   const [selected, setSelected] = useState<(typeof categories)[number]>("Semua peran");
   const [activeStory, setActiveStory] = useState<VentureStory | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -90,12 +92,11 @@ export default function VenturesSection() {
     <section className="section container" id="in-charge" aria-labelledby="in-charge-title">
       <div className="section-heading">
         <div>
-          <p className="eyebrow">How I&apos;m In Charge</p>
-          <h2 id="in-charge-title">Kisah dan kendali manajerial di setiap entitas.</h2>
+          <p className="eyebrow">{sectionCopy.venturesEyebrow}</p>
+          <h2 id="in-charge-title">{sectionCopy.venturesTitle}</h2>
         </div>
         <p className="section-subcopy">
-          Empat entitas lintas industri tempat saya memegang tanggung jawab utama atas tata kelola,
-          operasional, dan arah merek.
+          {sectionCopy.venturesDescription}
         </p>
       </div>
 

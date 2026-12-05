@@ -9,6 +9,7 @@ import "./styles/tokens.css";
 import "./styles/main.css";
 import "./styles/brand.css";
 import { publicAsset } from "@/data/assets";
+import { SiteContentProvider } from "@/components/SiteContentProvider";
 
 const baloo = Baloo_2({
   subsets: ["latin"],
@@ -38,10 +39,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="id" className={`${baloo.variable} ${poppins.variable}`}>
       <body id="top">
         <AmbientContours />
-        <MotionConfig reducedMotion="user">
-          {children}
-          <PointerAccent />
-        </MotionConfig>
+        <SiteContentProvider>
+          <MotionConfig reducedMotion="user">
+            {children}
+            <PointerAccent />
+          </MotionConfig>
+        </SiteContentProvider>
       </body>
     </html>
   );

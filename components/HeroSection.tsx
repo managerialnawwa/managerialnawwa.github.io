@@ -1,12 +1,11 @@
 import BrandEmblem from "@/components/BrandEmblem";
-import { profile, ventures } from "@/data/nawwa";
 import { publicAsset } from "@/data/assets";
-
-const roles = ["Managerial", "Executive Leader", "Creative Strategist", "Entrepreneur"];
+import { useSiteContent } from "@/components/SiteContentProvider";
 
 export default function HeroSection() {
+  const { profile, profilePhoto, ventures, sectionCopy } = useSiteContent();
   return (
-    <section className="hero" aria-labelledby="hero-title">
+    <section className="hero" id="hero" aria-labelledby="hero-title">
       <svg className="hero-pattern" viewBox="0 0 1440 840" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <g fill="none" stroke="#e4f775" strokeWidth="22" strokeLinecap="round" strokeLinejoin="round" opacity=".68">
           <path d="M-100 38C82-38 100 152 199 158c88 5 29-135 135-128 121 8 75 232 215 172 101-44-46-187 69-183 105 4 86 149 200 122 89-22 17-136 113-171 110-39 216 72 151 170-63 96 21 125 110 78 76-39 141-24 177 18 41 48 79 78 156 38"/>
@@ -17,26 +16,26 @@ export default function HeroSection() {
       </svg>
       <div className="container hero-grid">
         <div className="hero-copy">
-          <p className="hero-kicker">PORTOFOLIO · NAWWARIYAH DHIYA</p>
+          <p className="hero-kicker">{sectionCopy.heroKicker}</p>
           <div className="hero-logo-wrap">
             <h1 id="hero-title" className="hero-wordmark">
               <img src={publicAsset("/assets/managerial-nawwa-wordmark.png")} alt="Managerial Nawwa" width={1881} height={836} />
             </h1>
           </div>
-          <p className="hero-role">{profile.name}, S.Tr.I.Kom</p>
+          <p className="hero-role">{profile.name}, {sectionCopy.heroRoleSuffix}</p>
           <div className="hero-role-list" aria-label="Bidang keahlian">
-            {roles.map((role) => <span key={role}>{role}</span>)}
+            {sectionCopy.heroRoles.map((role) => <span key={role}>{role}</span>)}
           </div>
           <p className="hero-summary">{profile.tagline}</p>
           <div className="hero-actions">
-            <a className="button primary" href="#in-charge">Lihat Peran Saya <span aria-hidden="true">↗</span></a>
-            <a className="button secondary" href="#kontak">Mari Berkolaborasi <span aria-hidden="true">↗</span></a>
+            <a className="button primary" href="#in-charge">{sectionCopy.heroPrimaryAction} <span aria-hidden="true">↗</span></a>
+            <a className="button secondary" href="#kontak">{sectionCopy.heroSecondaryAction} <span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <div className="hero-visual">
           <div className="portrait-stage">
-            <div className="portrait-frame"><img src={publicAsset("/assets/nawwa-studio-portrait.png")} alt={`Potret ${profile.name}`} width={1080} height={1350} /></div>
-            <div className="portrait-plaque"><span className="plaque-label">MANAGERIAL</span><strong>{profile.name}, S.Tr.I.Kom</strong></div>
+            <div className="portrait-frame"><img src={profilePhoto.startsWith("/") ? publicAsset(profilePhoto) : profilePhoto} alt={`Potret ${profile.name}`} width={1080} height={1350} /></div>
+            <div className="portrait-plaque"><span className="plaque-label">MANAGERIAL</span><strong>{profile.name}, {sectionCopy.heroRoleSuffix}</strong></div>
           </div>
         </div>
       </div>

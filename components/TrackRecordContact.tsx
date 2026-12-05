@@ -1,11 +1,12 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { additionalPress, ledgerRecords, mediaHighlights, profile } from "@/data/nawwa";
 import BrandStickers from "@/components/BrandStickers";
 import { publicAsset } from "@/data/assets";
+import { useSiteContent } from "@/components/SiteContentProvider";
 
-export default function TrackRecordContact() {
+export default function TrackRecordContact({ showRecords = true, showContact = true }: { showRecords?: boolean; showContact?: boolean }) {
+  const { additionalPress, ledgerRecords, mediaHighlights, profile, sectionCopy } = useSiteContent();
   const [copied, setCopied] = useState(false);
   const [senderName, setSenderName] = useState("");
   const [senderOrg, setSenderOrg] = useState("");
@@ -44,15 +45,15 @@ export default function TrackRecordContact() {
 
   return (
     <>
-      <section
+      {showRecords && <section
         className="section container"
         id="rekam-jejak"
         aria-labelledby="rekam-jejak-title"
       >
         <div className="section-heading">
           <div>
-            <p className="eyebrow">Academic &amp; Recognition</p>
-            <h2 id="rekam-jejak-title">Landasan akademik, branding, dan kontribusi publik.</h2>
+            <p className="eyebrow">{sectionCopy.recordsEyebrow}</p>
+            <h2 id="rekam-jejak-title">{sectionCopy.recordsTitle}</h2>
           </div>
         </div>
 
@@ -70,12 +71,8 @@ export default function TrackRecordContact() {
             </div>
             <div className="academic-feature-copy">
               <span className="record-tag">Universitas Negeri Jakarta · 2025</span>
-              <h3>Latar akademik yang mendukung kerja strategis.</h3>
-              <p>
-                Lulus dari Program Studi D4 Hubungan Masyarakat dan Komunikasi Digital
-                FISH UNJ dengan IPK 4.00, sambil menjalankan tanggung jawab manajerial
-                dan kepemimpinan organisasi.
-              </p>
+              <h3>{sectionCopy.academicFeatureTitle}</h3>
+              <p>{sectionCopy.academicFeatureDescription}</p>
             </div>
           </article>
 
@@ -83,12 +80,9 @@ export default function TrackRecordContact() {
             <BrandStickers kind="strawberry" className="academic-note-berry" />
             <BrandStickers kind="sparkle" className="academic-note-sparkle" />
             <div>
-              <p className="academic-note-eyebrow">Di balik rekam jejak</p>
-              <h3 id="academic-note-title">Riset yang bergerak menjadi aksi.</h3>
-              <p className="academic-note-copy">
-                Bekal komunikasi digital dan pengalaman organisasi saya bawa ke setiap
-                keputusan strategis, kerja tim, dan pengembangan brand.
-              </p>
+              <p className="academic-note-eyebrow">{sectionCopy.academicNoteEyebrow}</p>
+              <h3 id="academic-note-title">{sectionCopy.academicNoteTitle}</h3>
+              <p className="academic-note-copy">{sectionCopy.academicNoteDescription}</p>
             </div>
             <div className="academic-note-bottom">
               <div className="academic-note-tags" aria-label="Bidang pengalaman">
@@ -116,10 +110,10 @@ export default function TrackRecordContact() {
         <section className="media-highlights" aria-labelledby="media-highlights-title">
           <div className="media-highlights-header">
             <div>
-              <p className="eyebrow">Liputan publik</p>
-              <h3 id="media-highlights-title">Sorotan Media</h3>
+              <p className="eyebrow">{sectionCopy.mediaEyebrow}</p>
+              <h3 id="media-highlights-title">{sectionCopy.mediaTitle}</h3>
             </div>
-            <p>Beberapa cerita tentang perjalanan dan kerja kolaboratif saya, langsung dari sumbernya.</p>
+            <p>{sectionCopy.mediaDescription}</p>
           </div>
           <div className="media-highlights-grid">
             {mediaHighlights.map((item, index) => (
@@ -144,17 +138,14 @@ export default function TrackRecordContact() {
             ))}
           </div>
         </section>
-      </section>
+      </section>}
 
-      <section className="section container" id="kontak" aria-labelledby="kontak-title">
+      {showContact && <><section className="section container" id="kontak" aria-labelledby="kontak-title">
         <div className="contact-studio">
           <div className="contact-info">
-            <p className="eyebrow">Direct Executive Contact</p>
-            <h2 id="kontak-title">Mari berdiskusi untuk kemitraan atau peran strategis.</h2>
-            <p className="contact-lead">
-              Terbuka untuk kolaborasi organisasi, konsultasi operasional brand, kemitraan media,
-              maupun undangan pembicara.
-            </p>
+            <p className="eyebrow">{sectionCopy.contactEyebrow}</p>
+            <h2 id="kontak-title">{sectionCopy.contactTitle}</h2>
+            <p className="contact-lead">{sectionCopy.contactDescription}</p>
 
             <div className="contact-list">
               <div className="contact-item">
@@ -269,7 +260,7 @@ export default function TrackRecordContact() {
             Kembali ke atas
           </a>
         </div>
-      </footer>
+      </footer></>}
     </>
   );
 }

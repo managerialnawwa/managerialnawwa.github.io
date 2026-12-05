@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Menyambungkan GitHub · Managerial Nawwa</title>
+  <style>body{font:16px system-ui,sans-serif;background:#fff9fb;color:#075b38;display:grid;min-height:100vh;place-items:center;margin:0}.box{max-width:420px;padding:32px;border:2px solid #075b38;border-radius:18px;background:#fff;text-align:center}.mark{font-size:38px;color:#ff0e6b}p{line-height:1.6}</style>
+</head>
+<body>
+  <main class="box"><div class="mark">✦</div><h1>Menghubungkan GitHub…</h1><p>Jendela ini akan menutup otomatis setelah koneksi selesai.</p></main>
+  <script>
+    (() => {
+      const origin = "https://managerialnawwa.github.io";
+      const value = location.hash.slice(1);
+      let payload;
+      try {
+        if (value.startsWith("error=")) payload = { error: decodeURIComponent(atob(value.slice(6).replace(/-/g, "+").replace(/_/g, "/"))) };
+        else payload = JSON.parse(decodeURIComponent(escape(atob(value.replace(/-/g, "+").replace(/_/g, "/")))));
+      } catch { payload = { error: "Respons koneksi tidak valid. Coba sambungkan kembali." }; }
+      history.replaceState(null, "", location.pathname);
+      if (window.opener && !window.opener.closed) {
+        window.opener.postMessage({ type: "managerial-nawwa:github-connected", payload }, origin);
+        document.querySelector("h1").textContent = payload.error ? "Koneksi belum berhasil" : "GitHub tersambung";
+        document.querySelector("p").textContent = payload.error || "Jendela ini akan menutup sebentar lagi.";
+        setTimeout(() => window.close(), 500);
+      } else {
+        document.querySelector("h1").textContent = "Kembali ke halaman admin";
+        document.querySelector("p").textContent = payload.error || "Buka tab admin Managerial Nawwa untuk melanjutkan.";
+        const link = document.createElement("a"); link.href = `${origin}/admin/`; link.textContent = "Buka Admin"; document.querySelector("main").append(link);
+      }
+    })();
+  </script>
+</body>
+</html>
