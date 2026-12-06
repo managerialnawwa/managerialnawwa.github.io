@@ -41,7 +41,7 @@ body { background: var(--paper); }
 .plaque-label { color: var(--accent); font-size: 13px; }
 .portrait-plaque strong { color: var(--ink); font-weight: 700; }
 .hero-venture-band { position: relative; background: var(--accent); padding: 58px 0; border-top: 5px solid white; }
-.hero-venture-strip { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.hero-venture-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .hero-venture-chip { background: white; border: 2px solid white; border-radius: 16px; box-shadow: 3px 4px 0 rgba(7,91,56,.24); }
 .hero-venture-chip:hover { background: var(--lime-soft); border-color: var(--ink); }
 .hero-venture-chip strong { font-size: 12px; }
@@ -54,12 +54,13 @@ body { background: var(--paper); }
 .section-subcopy { color: var(--muted); }
 .impact-band { background: var(--ink); margin-top: 0; }
 .impact-band::before { display: none; }
-.impact-grid { gap: 12px; padding-block: 36px; }
+.impact-grid { gap: 12px; padding-block: 24px 28px; }
 .impact-item { padding: 20px; border: 2px solid rgba(255,255,255,.3); border-radius: 20px; background: rgba(255,255,255,.06); }
 .impact-item { transition: background-color .2s ease, border-color .2s ease; }
 .impact-item:hover { background: var(--accent); border-color: white; }
 .impact-item strong { font-family: var(--font-display), cursive; font-size: clamp(28px, 3vw, 40px); line-height: 1; }
 .impact-item span { color: white; }
+.manifesto-section { padding-block: 48px 64px; }
 .manifesto-section h2 { font-size: clamp(32px, 4vw, 50px); }
 .manifesto-copy { font-weight: 600; }
 .pillar-ribbon { background: var(--lime); border-top: 0; }
