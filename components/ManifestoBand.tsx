@@ -22,11 +22,17 @@ export default function ManifestoBand() {
           <p className="eyebrow">{sectionCopy.manifestoEyebrow}</p>
           <h2 id="profil-title">{sectionCopy.manifestoTitle}</h2>
         </div>
-        <p className="manifesto-copy manifesto-words">
-          {words.map((word, index) => (
-            <span key={`${word}-${index}`}>{word}</span>
-          ))}
-        </p>
+        <div className="about-story">
+          <p className="manifesto-copy manifesto-words" aria-label={manifestoText}>
+            {words.map((word, index) => (
+              <span key={`${word}-${index}`}>{word}</span>
+            ))}
+          </p>
+          <p>{sectionCopy.aboutIntro}</p>
+          <p>{sectionCopy.aboutBody}</p>
+          <p>{sectionCopy.aboutIndustries}</p>
+          <a className="about-journey-link" href="#rekam-jejak">{sectionCopy.aboutJourneyLink} <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
 
       <div className="pillar-ribbon" aria-hidden="true">

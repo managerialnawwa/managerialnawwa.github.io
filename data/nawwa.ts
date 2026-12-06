@@ -7,7 +7,7 @@ export interface VentureStory {
   index: string;
   organization: string;
   role: string;
-  category: "Venture & Media" | "Governance & Sosial" | "Operasional & Brand";
+  category: "Venture & Media" | "Governance & Sosial" | "Operasional & Brand" | "Productivity Products";
   period: string;
   headline: string;
   summary: string;
@@ -89,7 +89,7 @@ export const heroHighlights = [
 ] as const;
 
 export const manifestoText =
-  "Bagi saya, kepemimpinan bukan sekadar jabatan di struktur organisasi, melainkan bagaimana menerjemahkan visi menjadi sistem kerja yang rapi, tim yang disiplin waktu, dan brand yang dipercaya publik.";
+  "Building brands, leading people & creating impact.";
 
 export const leadershipPillars = [
   "Executive Governance",
@@ -108,11 +108,10 @@ export const ventures: VentureStory[] = [
     index: "01",
     organization: "nexthour",
     role: "Founder & CEO",
-    category: "Venture & Media",
-    period: "Segera hadir",
-    headline: "Membangun arah produk, model bisnis, dan eksekusi tim dari titik nol.",
-    summary:
-      "Menginisiasi dan memimpin nexthour.co sebagai pendiri, memastikan setiap keputusan produk, komunikasi merek, dan kemitraan berjalan dalam satu arah strategis.",
+    category: "Productivity Products",
+    period: "Coming soon",
+    headline: "Coming soon.",
+    summary: "Nexthour is a productivity product by Nawwa. More details will be shared soon.",
     inCharge: [
       "Merumuskan visi bisnis, positioning layanan, serta peta jalan pengembangan.",
       "Mengorkestrasi kerja lintas fungsi agar target eksekusi tercapai tepat waktu.",
@@ -122,7 +121,7 @@ export const ventures: VentureStory[] = [
       "Membangun entitas baru membutuhkan kejelasan posisi di pasar sekaligus disiplin eksekusi agar ide tidak berhenti sebagai konsep.",
     storyExecution:
       "Sebagai Founder & CEO, saya menyusun kerangka kerja operasional sejak awal, menetapkan standar kualitas output tim, dan turun langsung mengawal komunikasi dengan mitra strategis pertama.",
-    impact: "Fondasi operasional dan arah brand terbentuk rapi sejak fase inisiasi.",
+    impact: "Product details and launch updates are coming soon.",
     accent: "lime",
     profileUrl: "https://www.instagram.com/nexthour.co/",
     profileLabel: "Instagram nexthour ↗",
@@ -208,11 +207,11 @@ export const ventures: VentureStory[] = [
 ];
 
 export const otherRoles: OtherRole[] = [
-  { organization: "International Youth Potential Summit (IYPS)", role: "Advisor", status: "Aktif", website: "https://www.iyps-yri.org/", instagram: "https://www.instagram.com/iyps.yri/", logo: "/assets/iyps-og-card.svg" },
-  { organization: "Youtz Community Hub", role: "Managing Director", status: "Aktif", logo: "/assets/logo-youtz.png" },
-  { organization: "Public Figure Hub", role: "Managing Director", status: "Aktif", logo: "/assets/logo-youtz.png" },
-  { organization: "Youtz Management", role: "Ekosistem Youtz", status: "Aktif", logo: "/assets/logo-youtz.png" },
-  { organization: "Pryvo.id", role: "Segera hadir", status: "Coming soon", website: "https://pryvo.id/id" },
+  { organization: "International Youth Potential Summit (IYPS)", role: "Advisor", status: "Aktif", website: "https://www.iyps-yri.org/", instagram: "https://www.instagram.com/iyps.yri/", logo: "/assets/logo-iyps-user.png" },
+  { organization: "Youtz Community Hub", role: "Managing Director", status: "Aktif", logo: "/assets/logo-youtz-community-hub.webp" },
+  { organization: "Public Figure Hub", role: "Managing Director", status: "Aktif", logo: "/assets/logo-public-figure-hub.webp" },
+  { organization: "Youtz Management", role: "Ekosistem Youtz", status: "Aktif", logo: "/assets/logo-youtz-management.webp" },
+  { organization: "Pryvo.id", role: "COO", status: "Coming soon", website: "https://pryvo.id/id", logo: "/assets/logo-pryvo.png" },
   { organization: "jamtayang.co", role: "Speaker", status: "Segera hadir", website: "https://jamtayang.co" },
 ];
 

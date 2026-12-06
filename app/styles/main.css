@@ -560,6 +560,12 @@ main > section,
   margin-right: 0.28em;
 }
 
+.about-story { max-width: 760px; }
+.about-story .manifesto-copy { margin: 0 0 22px; padding-left: 18px; border-left: 3px solid var(--accent); color: #fff; }
+.about-story > p:not(.manifesto-copy) { margin: 0 0 16px; color: var(--night-muted); font-size: 15px; line-height: 1.75; }
+.about-journey-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 2px; color: var(--lime); font-size: 14px; font-weight: 750; }
+.about-journey-link:hover { color: white; }
+
 .pillar-ribbon {
   overflow: hidden;
   border-top: 1px solid rgba(255, 255, 255, 0.14);
