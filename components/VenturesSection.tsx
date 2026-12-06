@@ -129,7 +129,7 @@ export default function VenturesSection() {
           })}
         </div>
         <p className="filter-count" aria-live="polite">
-          Menampilkan {visible.length} dari {ventures.length} entitas
+          Menampilkan {visible.length} dari {ventures.length} role
         </p>
       </div>
 
