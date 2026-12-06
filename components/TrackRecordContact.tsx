@@ -157,7 +157,7 @@ export default function TrackRecordContact({ showRecords = true, showContact = t
             <p className="contact-lead">{sectionCopy.contactDescription}</p>
 
             <div className="contact-list">
-              <div className="contact-item">
+              <div className="contact-item contact-email-item">
                 <div>
                   <strong>Email Manajerial</strong>
                   <div>{profile.email}</div>

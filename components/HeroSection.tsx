@@ -41,7 +41,7 @@ export default function HeroSection() {
         </div>
       </div>
       <div className="hero-venture-band">
-        <div className="container hero-venture-strip" aria-label="Entitas yang dipimpin">
+        <div className="container hero-venture-strip" aria-label="Role yang dipimpin">
           {ventures.map((item) => <a key={item.id} href={`#venture-${item.id}`} className="hero-venture-chip"><BrandEmblem id={item.id} /><div><strong>{item.organization}</strong><span>{item.role}</span></div></a>)}
         </div>
       </div>

@@ -149,10 +149,12 @@ export default function VenturesSection() {
                   ? { top: `calc(96px + ${idx * 20}px)` }
                   : undefined
               }
-              initial={reduce ? false : { opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={reduce ? false : { opacity: 0, y: 24, scale: 0.99 }}
+              whileInView={reduce ? undefined : { opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.15 }}
+              whileTap={reduce ? undefined : { scale: 0.985 }}
               exit={{ opacity: 0, y: -16, transition: { duration: 0.16 } }}
-              transition={{ duration: 0.32 }}
+              transition={{ duration: reduce ? 0 : 0.38, delay: reduce ? 0 : Math.min(idx * 0.045, 0.18) }}
             >
               <div className="venture-card-top">
                 <div className="venture-brand-row">
