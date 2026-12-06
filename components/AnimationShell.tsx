@@ -108,11 +108,11 @@ export default function AnimationShell({ children }: { children: ReactNode }) {
         });
 
         const reveals = element.querySelectorAll<HTMLElement>(
-          ".section-heading, .academic-feature, .ledger-item, .contact-studio",
+          ".section-heading, .academic-feature, .ledger-item, .other-role-card, .expertise-card, .experience-card, .contact-studio",
         );
         reveals.forEach((target) => {
           gsap.from(target, {
-            y: desktop ? 42 : 22,
+            y: desktop ? 34 : 18,
             opacity: 0.4,
             ease: "none",
             scrollTrigger: {

@@ -135,7 +135,7 @@ body { background: var(--paper); }
 .contact-studio h2 { font-size: clamp(36px, 4vw, 52px); }
 .contact-lead { color: white; }
 .contact-item { background: white; color: var(--ink); border: 2px solid var(--ink); }
-.contact-item:hover { background: var(--lime-soft); }
+.contact-item:hover, .contact-item:focus-visible { background: var(--lime-soft); }
 .contact-action-label { color: var(--accent-dark); }
 .copy-btn { background: var(--lime); color: var(--ink); border: 2px solid var(--ink); border-radius: 99px; }
 .copy-btn:hover { background: white; }
