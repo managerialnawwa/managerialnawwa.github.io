@@ -68,7 +68,7 @@ export const defaultSiteContent = {
     venturesTitle: "Kepemimpinan strategis di berbagai industri.",
     venturesDescription: "Dari tata kelola dan operasional hingga pengembangan brand dan program kepemudaan.",
     showcaseEyebrow: "Connected Platforms",
-    showcaseTitle: "Platform resmi yang saya kelola bersama tim.",
+    showcaseTitle: "Leading Across Industries",
     showcaseDescription: "Jelajahi langsung halaman web dan kanal publikasi organisasi tempat saya bertugas.",
     expertiseEyebrow: "05 / CORE EXPERTISE",
     expertiseTitle: "From vision to execution.",
