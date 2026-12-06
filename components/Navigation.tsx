@@ -8,6 +8,7 @@ import { useSiteContent } from "@/components/SiteContentProvider";
 const navLinks = [
   { id: "profil", label: "Profil" },
   { id: "in-charge", label: "In Charge" },
+  { id: "keahlian", label: "Expertise" },
   { id: "portofolio", label: "Website" },
   { id: "rekam-jejak", label: "Rekam Jejak" },
   { id: "kontak", label: "Kontak" },

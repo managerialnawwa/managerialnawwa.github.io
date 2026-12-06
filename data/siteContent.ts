@@ -1,6 +1,7 @@
 import {
   additionalPress,
   collaborationProjects,
+  coreExpertise,
   creativePortfolioLinks,
   experienceHighlights,
   heroHighlights,
@@ -20,6 +21,7 @@ export const siteSections = [
   { id: "hero", label: "Beranda" },
   { id: "profil", label: "Profil & sorotan" },
   { id: "in-charge", label: "Peran manajerial" },
+  { id: "keahlian", label: "Keahlian" },
   { id: "portofolio", label: "Website" },
   { id: "rekam-jejak", label: "Rekam jejak & berita" },
   { id: "kontak", label: "Kontak" },
@@ -42,6 +44,7 @@ export const defaultSiteContent = {
   experienceHighlights: JSON.parse(JSON.stringify(experienceHighlights)) as typeof experienceHighlights[number][],
   skills: [...skills],
   toolsAndLanguages: [...toolsAndLanguages],
+  coreExpertise: JSON.parse(JSON.stringify(coreExpertise)) as typeof coreExpertise[number][],
   sectionOrder: siteSections.map((section) => section.id),
   hiddenSections: [] as string[],
   sectionCopy: {
@@ -58,6 +61,9 @@ export const defaultSiteContent = {
     showcaseEyebrow: "Connected Platforms",
     showcaseTitle: "Platform resmi yang saya kelola bersama tim.",
     showcaseDescription: "Jelajahi langsung halaman web dan kanal publikasi organisasi tempat saya bertugas.",
+    expertiseEyebrow: "05 / CORE EXPERTISE",
+    expertiseTitle: "From vision to execution.",
+    expertiseDescription: "Connecting strategic thinking with the practical work of building and growing organizations.",
     recordsEyebrow: "Academic & Recognition",
     recordsTitle: "Landasan akademik, branding, dan kontribusi publik.",
     mediaEyebrow: "Liputan publik",
@@ -112,5 +118,6 @@ export function normalizeSiteContent(value: unknown): SiteContent {
     experienceHighlights: Array.isArray(input.experienceHighlights) ? input.experienceHighlights : fallback.experienceHighlights,
     skills: Array.isArray(input.skills) ? input.skills : fallback.skills,
     toolsAndLanguages: Array.isArray(input.toolsAndLanguages) ? input.toolsAndLanguages : fallback.toolsAndLanguages,
+    coreExpertise: Array.isArray(input.coreExpertise) ? input.coreExpertise : fallback.coreExpertise,
   } as SiteContent;
 }

@@ -301,6 +301,7 @@
     "hero",
     "profil",
     "in-charge",
+    "keahlian",
     "portofolio",
     "rekam-jejak",
     "kontak"
@@ -338,7 +339,10 @@
     "academicFeatureDescription": "Lulus dari Program Studi D4 Hubungan Masyarakat dan Komunikasi Digital FISH UNJ. Latar pendidikan ini menjadi fondasi komunikasi publik, strategi digital, dan pengembangan brand.",
     "academicNoteEyebrow": "Di balik rekam jejak",
     "academicNoteTitle": "Riset yang bergerak menjadi aksi.",
-    "academicNoteDescription": "Bekal komunikasi digital dan pengalaman organisasi saya bawa ke setiap keputusan strategis, kerja tim, dan pengembangan brand."
+    "academicNoteDescription": "Bekal komunikasi digital dan pengalaman organisasi saya bawa ke setiap keputusan strategis, kerja tim, dan pengembangan brand.",
+    "expertiseEyebrow": "05 / CORE EXPERTISE",
+    "expertiseTitle": "From vision to execution.",
+    "expertiseDescription": "Connecting strategic thinking with the practical work of building and growing organizations."
   },
   "appearance": {
     "paper": "#fff9fb",
@@ -510,5 +514,37 @@
     "Adobe Premiere Pro",
     "Bahasa Indonesia · Native",
     "English · Professional working proficiency"
+  ],
+  "coreExpertise": [
+    {
+      "index": "01",
+      "title": "Executive leadership",
+      "description": "Organizational governance, team management, SOPs, workflow design, workload and performance systems."
+    },
+    {
+      "index": "02",
+      "title": "Business development",
+      "description": "Brand positioning, stakeholder coordination, commercial strategy and entrepreneurial development."
+    },
+    {
+      "index": "03",
+      "title": "Creative strategy",
+      "description": "Brand identity, creative direction, campaign planning, visual systems and brand guidelines."
+    },
+    {
+      "index": "04",
+      "title": "Digital marketing",
+      "description": "Social media strategy, content pillars, audience development, analytics and reporting."
+    },
+    {
+      "index": "05",
+      "title": "Content & production",
+      "description": "Copywriting, graphic design, directing, editing, voice-over, podcasting and digital storytelling."
+    },
+    {
+      "index": "06",
+      "title": "Communication",
+      "description": "Public relations, presentations, mentorship, stakeholder engagement and cross-team collaboration."
+    }
   ]
 }

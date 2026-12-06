@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import AnimationShell from "@/components/AnimationShell";
+import CoreExpertiseSection from "@/components/CoreExpertiseSection";
 import HeroSection from "@/components/HeroSection";
 import ManifestoBand from "@/components/ManifestoBand";
 import Navigation from "@/components/Navigation";
@@ -16,6 +17,7 @@ export default function HomePage() {
     hero: <HeroSection />,
     profil: <ManifestoBand />,
     "in-charge": <VenturesSection />,
+    keahlian: <CoreExpertiseSection />,
     portofolio: <ShowcaseSection />,
     "rekam-jejak": <TrackRecordContact showContact={false} />,
     kontak: <TrackRecordContact showRecords={false} />,

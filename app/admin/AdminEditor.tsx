@@ -34,6 +34,7 @@ const sectionCopyLabels: Record<string, string> = {
   recordsTitle: "Judul bagian Rekam Jejak", mediaEyebrow: "Label kecil bagian Berita", mediaTitle: "Judul bagian Berita",
   mediaDescription: "Pengantar bagian Berita", contactEyebrow: "Label kecil bagian Kontak", contactTitle: "Judul bagian Kontak",
   contactDescription: "Pengantar bagian Kontak", academicFeatureTitle: "Judul sorotan pendidikan", academicFeatureDescription: "Keterangan sorotan pendidikan",
+  expertiseEyebrow: "Label bagian keahlian", expertiseTitle: "Judul bagian keahlian", expertiseDescription: "Pengantar bagian keahlian",
   academicNoteEyebrow: "Label kecil catatan profil", academicNoteTitle: "Judul catatan profil", academicNoteDescription: "Keterangan catatan profil",
 };
 
@@ -203,7 +204,7 @@ export default function AdminEditor() {
     updateDraft((current) => ({ ...current, sectionCopy: { ...current.sectionCopy, [key]: value } }));
   }
 
-  function updateArray<K extends "heroHighlights" | "leadershipPillars" | "ventures" | "showcaseSites" | "ledgerRecords" | "mediaHighlights" | "additionalPress" | "otherRoles" | "collaborationProjects" | "creativePortfolioLinks" | "experienceHighlights" | "skills" | "toolsAndLanguages">(key: K, value: unknown) {
+  function updateArray<K extends "heroHighlights" | "leadershipPillars" | "ventures" | "showcaseSites" | "ledgerRecords" | "mediaHighlights" | "additionalPress" | "otherRoles" | "collaborationProjects" | "creativePortfolioLinks" | "experienceHighlights" | "skills" | "toolsAndLanguages" | "coreExpertise">(key: K, value: unknown) {
     updateDraft((current) => ({ ...current, [key]: value } as SiteContent));
   }
 
@@ -299,6 +300,7 @@ export default function AdminEditor() {
           {(Object.keys(draft.sectionCopy).filter((key) => key !== "heroRoles") as Exclude<keyof SiteContent["sectionCopy"], "heroRoles">[]).map((key) => <Field key={key} label={sectionCopyLabels[key] || String(key)} value={draft.sectionCopy[key]} onChange={(value) => updateCopy(key, value)} rows={draft.sectionCopy[key].length > 80 ? 3 : 1} />)}
           <Field label="Pernyataan profil" value={draft.manifestoText} onChange={(value) => updateDraft((current) => ({ ...current, manifestoText: value }))} rows={4} />
           <FriendlyListEditor title="Peran di judul utama" value={draft.sectionCopy.heroRoles} onChange={(value) => updateDraft((current) => ({ ...current, sectionCopy: { ...current.sectionCopy, heroRoles: value as string[] } }))} help="Tulis peran yang ingin ditampilkan di bagian atas halaman." />
+          <FriendlyListEditor title="Keahlian utama" value={draft.coreExpertise} onChange={(value) => updateArray("coreExpertise", value)} help="Atur enam bidang keahlian yang ditampilkan pada bagian Expertise." />
           <FriendlyListEditor title="Sorotan profil" value={draft.heroHighlights} onChange={(value) => updateArray("heroHighlights", value)} help="Angka dan keterangan singkat yang tampil di profil." />
           <FriendlyListEditor title="Pilar kepemimpinan" value={draft.leadershipPillars} onChange={(value) => updateArray("leadershipPillars", value)} help="Poin yang menjelaskan fokus kepemimpinan." />
 

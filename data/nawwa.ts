@@ -43,6 +43,12 @@ export interface OtherRole {
   logo?: string;
 }
 
+export interface CoreExpertiseItem {
+  index: string;
+  title: string;
+  description: string;
+}
+
 export const profile = {
   name: "Nawwariyah Dhiya",
   shortName: "Nawwa",
@@ -244,6 +250,15 @@ export const skills = [
 export const toolsAndLanguages = [
   "Microsoft Office", "Google Workspace", "Google Analytics", "Trello", "CapCut", "Adobe Premiere Pro",
   "Bahasa Indonesia · Native", "English · Professional working proficiency",
+];
+
+export const coreExpertise: CoreExpertiseItem[] = [
+  { index: "01", title: "Executive leadership", description: "Organizational governance, team management, SOPs, workflow design, workload and performance systems." },
+  { index: "02", title: "Business development", description: "Brand positioning, stakeholder coordination, commercial strategy and entrepreneurial development." },
+  { index: "03", title: "Creative strategy", description: "Brand identity, creative direction, campaign planning, visual systems and brand guidelines." },
+  { index: "04", title: "Digital marketing", description: "Social media strategy, content pillars, audience development, analytics and reporting." },
+  { index: "05", title: "Content & production", description: "Copywriting, graphic design, directing, editing, voice-over, podcasting and digital storytelling." },
+  { index: "06", title: "Communication", description: "Public relations, presentations, mentorship, stakeholder engagement and cross-team collaboration." },
 ];
 
 export const showcaseSites: ShowcaseSite[] = [
