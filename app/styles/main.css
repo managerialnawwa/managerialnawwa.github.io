@@ -510,9 +510,12 @@ main > section,
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 24px;
-  padding-block: 48px;
+  padding-block: 20px 48px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
+
+.impact-heading { padding-top: 42px; }
+.impact-heading .eyebrow { margin: 0; color: var(--lime); font-size: 12px; font-weight: 800; letter-spacing: .18em; }
 
 .impact-item strong {
   display: block;
@@ -934,10 +937,6 @@ main > section,
 .other-role-links a { color: var(--accent); font-size: 13px; font-weight: 700; }
 .collaboration-wall { display: grid; grid-template-columns: minmax(250px, .75fr) minmax(0, 1.25fr); gap: clamp(32px, 6vw, 80px); padding: clamp(26px, 5vw, 56px); border: 1px solid var(--line); border-radius: 24px; background: var(--paper); }
 .collaboration-intro > p:not(.eyebrow) { color: var(--muted); }
-.collaboration-stats { display: flex; gap: 30px; margin: 24px 0; }
-.collaboration-stats div { display: grid; gap: 3px; }
-.collaboration-stats strong { color: var(--accent); font-size: 30px; }
-.collaboration-stats span { color: var(--muted); font-size: 13px; }
 .collaboration-list { display: flex; flex-wrap: wrap; align-content: start; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .collaboration-list li { padding: 9px 13px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); background: white; font-size: 13px; }
 @media (max-width: 760px) {

@@ -28,7 +28,7 @@ const fieldLabels: Record<string, string> = {
 const internalFields = new Set(["id", "index", "accent"]);
 const sectionCopyLabels: Record<string, string> = {
   heroKicker: "Teks kecil di atas judul utama", heroRoleSuffix: "Gelar setelah nama", heroPrimaryAction: "Tombol utama", heroSecondaryAction: "Tombol kedua",
-  manifestoTitle: "Judul bagian Profil", manifestoEyebrow: "Label kecil bagian Profil", venturesEyebrow: "Label kecil bagian Peran",
+  manifestoTitle: "Judul bagian Profil", manifestoEyebrow: "Label kecil bagian Profil", impactEyebrow: "Label Impact in Numbers", venturesEyebrow: "Label kecil bagian Peran",
   venturesTitle: "Judul bagian Peran", venturesDescription: "Pengantar bagian Peran", showcaseEyebrow: "Label kecil bagian Website",
   showcaseTitle: "Judul bagian Website", showcaseDescription: "Pengantar bagian Website", recordsEyebrow: "Label kecil bagian Rekam Jejak",
   recordsTitle: "Judul bagian Rekam Jejak", mediaEyebrow: "Label kecil bagian Berita", mediaTitle: "Judul bagian Berita",

@@ -7,6 +7,7 @@ export default function ManifestoBand() {
 
   return (
     <section className="impact-band" id="profil" aria-labelledby="profil-title">
+      <div className="container impact-heading"><p className="eyebrow">{sectionCopy.impactEyebrow}</p></div>
       <div className="container impact-grid">
         {heroHighlights.map((item) => (
           <div key={item.value} className="impact-item">

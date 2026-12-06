@@ -71,20 +71,20 @@ export const profile = {
 
 export const heroHighlights = [
   {
-    value: "4 Entitas",
-    label: "Peran eksekutif aktif di bisnis, media, dan organisasi",
+    value: "2,000+",
+    label: "Creative Works Delivered",
   },
   {
-    value: "100K+ Followers",
-    label: "Pertumbuhan komunitas Youth Ranger Indonesia dalam setahun",
+    value: "500+",
+    label: "Professional Collaborations",
   },
   {
-    value: "Rp128,6 Jt+",
-    label: "Tata kelola aksi donasi kemanusiaan YRI bersama Dompet Dhuafa",
+    value: "3M+",
+    label: "Digital Audience Reach",
   },
   {
-    value: "6+ Prestasi",
-    label: "Penghargaan nasional, delegasi internasional, dan riset jurnal",
+    value: "5+ Years",
+    label: "Leadership Experience",
   },
 ] as const;
 

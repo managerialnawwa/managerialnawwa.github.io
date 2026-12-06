@@ -55,6 +55,7 @@ export const defaultSiteContent = {
     heroSecondaryAction: "Mari Berkolaborasi",
     manifestoTitle: "Bagaimana saya memegang kendali dan menggerakkan organisasi.",
     manifestoEyebrow: "Managerial Philosophy",
+    impactEyebrow: "IMPACT IN NUMBERS",
     venturesEyebrow: "How I'm In Charge",
     venturesTitle: "Kisah dan kendali manajerial di setiap entitas.",
     venturesDescription: "Empat entitas lintas industri tempat saya memegang tanggung jawab utama atas tata kelola, operasional, dan arah merek.",

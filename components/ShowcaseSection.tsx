@@ -215,8 +215,7 @@ export default function ShowcaseSection() {
         <section className="collaboration-wall" aria-labelledby="collaboration-title">
           <div className="collaboration-intro">
             <p className="eyebrow">Karya &amp; kolaborasi</p><h3 id="collaboration-title">Ide yang tumbuh bersama banyak pihak.</h3>
-            <p>Portofolio ini memuat lebih dari 500 kolaborasi dan 2.000 karya. Berikut sebagian proyek dan organisasi yang Nawwa sebutkan.</p>
-            <div className="collaboration-stats"><div><strong>500+</strong><span>Kolaborasi</span></div><div><strong>2.000+</strong><span>Karya</span></div></div>
+            <p>Berikut sebagian proyek dan organisasi yang pernah bekerja sama dengan Nawwa.</p>
             <div className="showcase-links">{creativePortfolioLinks.map((link) => <a key={link.href} className="button primary" href={link.href} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>)}</div>
           </div>
           <ul className="collaboration-list">{collaborationProjects.map((project) => <li key={project}>{project}</li>)}</ul>

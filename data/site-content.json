@@ -21,20 +21,20 @@
   "profilePhoto": "/assets/nawwa-studio-portrait.png",
   "heroHighlights": [
     {
-      "value": "4 Entitas",
-      "label": "Peran eksekutif aktif di bisnis, media, dan organisasi"
+      "value": "2,000+",
+      "label": "Creative Works Delivered"
     },
     {
-      "value": "100K+ Followers",
-      "label": "Pertumbuhan komunitas Youth Ranger Indonesia dalam setahun"
+      "value": "500+",
+      "label": "Professional Collaborations"
     },
     {
-      "value": "Rp128,6 Jt+",
-      "label": "Tata kelola aksi donasi kemanusiaan YRI bersama Dompet Dhuafa"
+      "value": "3M+",
+      "label": "Digital Audience Reach"
     },
     {
-      "value": "6+ Prestasi",
-      "label": "Penghargaan nasional, delegasi internasional, dan riset jurnal"
+      "value": "5+ Years",
+      "label": "Leadership Experience"
     }
   ],
   "manifestoText": "Bagi saya, kepemimpinan bukan sekadar jabatan di struktur organisasi, melainkan bagaimana menerjemahkan visi menjadi sistem kerja yang rapi, tim yang disiplin waktu, dan brand yang dipercaya publik.",
@@ -342,7 +342,8 @@
     "academicNoteDescription": "Bekal komunikasi digital dan pengalaman organisasi saya bawa ke setiap keputusan strategis, kerja tim, dan pengembangan brand.",
     "expertiseEyebrow": "05 / CORE EXPERTISE",
     "expertiseTitle": "From vision to execution.",
-    "expertiseDescription": "Connecting strategic thinking with the practical work of building and growing organizations."
+    "expertiseDescription": "Connecting strategic thinking with the practical work of building and growing organizations.",
+    "impactEyebrow": "IMPACT IN NUMBERS"
   },
   "appearance": {
     "paper": "#fff9fb",
