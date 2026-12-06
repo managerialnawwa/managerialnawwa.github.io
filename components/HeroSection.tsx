@@ -23,6 +23,7 @@ export default function HeroSection() {
             </h1>
           </div>
           <p className="hero-role">{profile.name}, {sectionCopy.heroRoleSuffix}</p>
+          <p className="hero-professional-headline">{profile.headline}</p>
           <div className="hero-role-list" aria-label="Bidang keahlian">
             {sectionCopy.heroRoles.map((role) => <span key={role}>{role}</span>)}
           </div>

@@ -47,7 +47,7 @@ export const profile = {
   name: "Nawwariyah Dhiya",
   shortName: "Nawwa",
   brandHandle: "managerialnawwa",
-  headline: "Managerial · Entrepreneur · Business Development · Creative Strategy · Digital Creator",
+  headline: "Managerial Professional · Entrepreneur · Business Development · Creative Strategist · Digital Creator",
   tagline: "Building brands, leading people & creating impact",
   email: "managerialnawwa@gmail.com",
   phone: "+62 8528 7567 864",
@@ -60,7 +60,7 @@ export const profile = {
   threadsHandle: "@nawwariyahd",
   siteUrl: "https://managerialnawwa.github.io/",
   credentialTitle: "Wisudawati Terbaik FISH UNJ 2025",
-  credentialDetail: "D4 Hubungan Masyarakat & Komunikasi Digital (IPK 4.00)",
+  credentialDetail: "Bachelor of Public Relations & Digital Communication",
 };
 
 export const heroHighlights = [
@@ -69,8 +69,8 @@ export const heroHighlights = [
     label: "Peran eksekutif aktif di bisnis, media, dan organisasi",
   },
   {
-    value: "IPK 4.00",
-    label: "D4 Hubungan Masyarakat & Komunikasi Digital FISH UNJ 2025",
+    value: "100K+ Followers",
+    label: "Pertumbuhan komunitas Youth Ranger Indonesia dalam setahun",
   },
   {
     value: "Rp128,6 Jt+",

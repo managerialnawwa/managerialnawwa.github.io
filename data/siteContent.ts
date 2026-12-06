@@ -67,7 +67,7 @@ export const defaultSiteContent = {
     contactTitle: "Mari berdiskusi untuk kemitraan atau peran strategis.",
     contactDescription: "Terbuka untuk kolaborasi organisasi, konsultasi operasional brand, kemitraan media, maupun undangan pembicara.",
     academicFeatureTitle: "Latar akademik yang mendukung kerja strategis.",
-    academicFeatureDescription: "Lulus dari Program Studi D4 Hubungan Masyarakat dan Komunikasi Digital FISH UNJ dengan IPK 4.00, sambil menjalankan tanggung jawab manajerial dan kepemimpinan organisasi.",
+    academicFeatureDescription: "Lulus dari Program Studi D4 Hubungan Masyarakat dan Komunikasi Digital FISH UNJ. Latar pendidikan ini menjadi fondasi komunikasi publik, strategi digital, dan pengembangan brand.",
     academicNoteEyebrow: "Di balik rekam jejak",
     academicNoteTitle: "Riset yang bergerak menjadi aksi.",
     academicNoteDescription: "Bekal komunikasi digital dan pengalaman organisasi saya bawa ke setiap keputusan strategis, kerja tim, dan pengembangan brand.",
