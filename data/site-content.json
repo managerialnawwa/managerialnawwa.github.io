@@ -3,16 +3,20 @@
     "name": "Nawwariyah Dhiya",
     "shortName": "Nawwa",
     "brandHandle": "managerialnawwa",
-    "headline": "Managerial · Executive Leader · Creative Strategist · Entrepreneur",
-    "tagline": "Memegang kendali strategi, tata kelola organisasi, dan operasional brand di empat entitas bisnis, media kreatif, dan kepemudaan nasional.",
+    "headline": "Managerial · Entrepreneur · Business Development · Creative Strategy · Digital Creator",
+    "tagline": "Building brands, leading people & creating impact",
     "email": "managerialnawwa@gmail.com",
-    "phone": "+62 896-5478-0671",
-    "phoneHref": "https://wa.me/6289654780671",
+    "phone": "+62 8528 7567 864",
+    "phoneHref": "https://wa.me/6285287567864",
     "instagram": "https://www.instagram.com/nawwariyahd/",
     "instagramHandle": "@nawwariyahd",
     "siteUrl": "https://managerialnawwa.github.io/",
     "credentialTitle": "Wisudawati Terbaik FISH UNJ 2025",
-    "credentialDetail": "D4 Hubungan Masyarakat & Komunikasi Digital (IPK 4.00)"
+    "credentialDetail": "Bachelor of Public Relations & Digital Communication · IPK 4.00",
+    "tiktok": "https://www.tiktok.com/@nawnahwa",
+    "tiktokHandle": "@nawnahwa",
+    "threads": "https://www.threads.net/@nawwariyahd",
+    "threadsHandle": "@nawwariyahd"
   },
   "profilePhoto": "/assets/nawwa-studio-portrait.png",
   "heroHighlights": [
@@ -48,10 +52,10 @@
     {
       "id": "nexthour",
       "index": "01",
-      "organization": "nexthour.co",
+      "organization": "nexthour",
       "role": "Founder & CEO",
       "category": "Venture & Media",
-      "period": "Aktif",
+      "period": "Segera hadir",
       "headline": "Membangun arah produk, model bisnis, dan eksekusi tim dari titik nol.",
       "summary": "Menginisiasi dan memimpin nexthour.co sebagai pendiri, memastikan setiap keputusan produk, komunikasi merek, dan kemitraan berjalan dalam satu arah strategis.",
       "inCharge": [
@@ -62,13 +66,15 @@
       "storyChallenge": "Membangun entitas baru membutuhkan kejelasan posisi di pasar sekaligus disiplin eksekusi agar ide tidak berhenti sebagai konsep.",
       "storyExecution": "Sebagai Founder & CEO, saya menyusun kerangka kerja operasional sejak awal, menetapkan standar kualitas output tim, dan turun langsung mengawal komunikasi dengan mitra strategis pertama.",
       "impact": "Fondasi operasional dan arah brand terbentuk rapi sejak fase inisiasi.",
-      "accent": "lime"
+      "accent": "lime",
+      "profileUrl": "https://www.instagram.com/nexthour.co/",
+      "profileLabel": "Instagram nexthour ↗"
     },
     {
       "id": "yri",
       "index": "02",
       "organization": "Youth Ranger Indonesia",
-      "role": "CEO Governance",
+      "role": "CEO Governance · Chief Executive Officer of Governance",
       "category": "Governance & Sosial",
       "period": "Aktif · Nasional",
       "headline": "Mengawal tata kelola organisasi kepemudaan nasional dan kolaborasi lintas kementerian.",
@@ -106,7 +112,9 @@
       "impact": "Sistem layanan land arrangement berjalan terstandar dengan citra merek yang dipercaya mitra.",
       "website": "https://mutawwifmu.com",
       "websiteLabel": "Buka Website Mutawwifmu ↗",
-      "accent": "forest"
+      "accent": "forest",
+      "profileUrl": "https://www.instagram.com/mutawwifmu/",
+      "profileLabel": "Instagram Mutawwifmu ↗"
     },
     {
       "id": "youtz",
@@ -127,8 +135,8 @@
       "impact": "Operasional portal youtzmedia.id dan tim kreatif berjalan stabil dengan kolaborasi ekosistem yang terus bertumbuh.",
       "website": "https://youtzmedia.id",
       "websiteLabel": "Buka Website Youtz Media ↗",
-      "profileUrl": "https://www.instagram.com/youtzmedia/",
-      "profileLabel": "Instagram Youtz Media ↗",
+      "profileUrl": "https://www.instagram.com/youtzcorp/",
+      "profileLabel": "Instagram Youtz Corp ↗",
       "accent": "lime"
     }
   ],
@@ -182,7 +190,7 @@
     },
     {
       "title": "International Youth Potential Summit",
-      "role": "CEO Governance · Youth Ranger Indonesia",
+      "role": "Advisor",
       "address": "iyps-yri.org",
       "url": "https://www.iyps-yri.org/about",
       "description": "Platform konferensi kepemudaan internasional yang dikelola Youth Ranger Indonesia bersama mitra regional. Nawwa turut mengawal tata kelola program dalam perannya sebagai CEO Governance.",
@@ -303,9 +311,10 @@
     "heroRoleSuffix": "S.Tr.I.Kom",
     "heroRoles": [
       "Managerial",
-      "Executive Leader",
-      "Creative Strategist",
-      "Entrepreneur"
+      "Entrepreneur",
+      "Business Development",
+      "Creative Strategy",
+      "Digital Creator"
     ],
     "heroPrimaryAction": "Lihat Peran Saya",
     "heroSecondaryAction": "Mari Berkolaborasi",
@@ -326,7 +335,7 @@
     "contactTitle": "Mari berdiskusi untuk kemitraan atau peran strategis.",
     "contactDescription": "Terbuka untuk kolaborasi organisasi, konsultasi operasional brand, kemitraan media, maupun undangan pembicara.",
     "academicFeatureTitle": "Latar akademik yang mendukung kerja strategis.",
-    "academicFeatureDescription": "Lulus dari Program Studi D4 Hubungan Masyarakat dan Komunikasi Digital FISH UNJ dengan IPK 4.00, sambil menjalankan tanggung jawab manajerial dan kepemimpinan organisasi.",
+    "academicFeatureDescription": "Lulus dari Program Studi D4 Hubungan Masyarakat dan Komunikasi Digital FISH UNJ dengan IPK 4.00. Latar pendidikan ini menjadi fondasi komunikasi publik, strategi digital, dan pengembangan brand.",
     "academicNoteEyebrow": "Di balik rekam jejak",
     "academicNoteTitle": "Riset yang bergerak menjadi aksi.",
     "academicNoteDescription": "Bekal komunikasi digital dan pengalaman organisasi saya bawa ke setiap keputusan strategis, kerja tim, dan pengembangan brand."
@@ -338,5 +347,168 @@
     "line": "#eabbd0",
     "accent": "#ff0e6b",
     "lime": "#cfea43"
-  }
+  },
+  "otherRoles": [
+    {
+      "organization": "International Youth Potential Summit (IYPS)",
+      "role": "Advisor",
+      "status": "Aktif",
+      "website": "https://www.iyps-yri.org/",
+      "instagram": "https://www.instagram.com/iyps.yri/",
+      "logo": "/assets/iyps-og-card.svg"
+    },
+    {
+      "organization": "Youtz Community Hub",
+      "role": "Managing Director",
+      "status": "Aktif",
+      "logo": "/assets/logo-youtz.png"
+    },
+    {
+      "organization": "Public Figure Hub",
+      "role": "Managing Director",
+      "status": "Aktif",
+      "logo": "/assets/logo-youtz.png"
+    },
+    {
+      "organization": "Youtz Management",
+      "role": "Ekosistem Youtz",
+      "status": "Aktif",
+      "logo": "/assets/logo-youtz.png"
+    },
+    {
+      "organization": "Pryvo.id",
+      "role": "Segera hadir",
+      "status": "Coming soon",
+      "website": "https://pryvo.id/id"
+    },
+    {
+      "organization": "jamtayang.co",
+      "role": "Speaker",
+      "status": "Segera hadir",
+      "website": "https://jamtayang.co"
+    }
+  ],
+  "collaborationProjects": [
+    "With Allah (Logo & Brand Guideline)",
+    "International Kingdom",
+    "OSA (Active)",
+    "Musikal Nada-Nada Cinta (Active)",
+    "Youtz Media",
+    "Jago Syariah",
+    "Tempo Scan",
+    "Rukun Fest",
+    "Pryvo",
+    "NUO (Nassarudin Umar Office)",
+    "Indonesia Emas Mengabdi",
+    "Gentem Group",
+    "KemenPPA",
+    "Youtz Management",
+    "Public Figure Hub",
+    "Youtz Community Hub",
+    "PPIDK ASIANIA",
+    "Kemenpora",
+    "Mutawwifmu",
+    "Dompet Dhuafa",
+    "Google",
+    "Ekraf",
+    "PKM",
+    "Ambiverse",
+    "Womanhub",
+    "Paragon",
+    "ILO",
+    "Menara Syariah",
+    "Ziora Beauty",
+    "Oxygena Wellness",
+    "AYO ASEAN",
+    "Kementerian Pariwisata",
+    "Pijar Foundation",
+    "Kita Bisa",
+    "Joe Collin",
+    "Dibimbing.id",
+    "Cakrawala University",
+    "Kementerian Pertanian",
+    "Trashranger.id",
+    "dutapotensi.id"
+  ],
+  "creativePortfolioLinks": [
+    {
+      "label": "Lihat portofolio kreatif Nawwa",
+      "href": "https://drive.google.com/file/d/11N6mbdCp42z9IHbivsVdZByRWn40fehO/view?usp=sharing"
+    },
+    {
+      "label": "Rayakan perjalanan Nawwa",
+      "href": "https://www.instagram.com/reels/DB6RyyUShaH/"
+    }
+  ],
+  "experienceHighlights": [
+    {
+      "organization": "Youth Ranger Indonesia",
+      "role": "Chief Executive Officer · Governance",
+      "period": "Jan 2025 – sekarang",
+      "detail": "Mengarahkan tata kelola lintas divisi, menyusun SOP dan alur kerja, serta mengembangkan strategi komunikasi organisasi."
+    },
+    {
+      "organization": "PT Mutawwifmu Karya Bangsa",
+      "role": "Chief Operating Officer & Brand Manager",
+      "period": "Jul 2024 – sekarang",
+      "detail": "Membangun identitas brand, panduan komunikasi, strategi konten, dan sistem operasional."
+    },
+    {
+      "organization": "Youth Ranger Indonesia",
+      "role": "Chief Creative & Marketing",
+      "period": "Jan 2023 – Mei 2024",
+      "detail": "Memimpin konten dan pemasaran; CV mencatat pertumbuhan 100.000+ pengikut dalam setahun."
+    },
+    {
+      "organization": "PT Dibimbing Digital Indonesia",
+      "role": "Social Media Officer · Internship MSIB Batch 7",
+      "period": "Agu – Des 2024",
+      "detail": "Mengembangkan konten lintas platform, brief kreatif, publikasi harian, dan laporan kampanye."
+    },
+    {
+      "organization": "TV Tani · Kementerian Pertanian",
+      "role": "Creative Production · Penulis, Voice Over, Editor",
+      "period": "Jan – Mei 2024",
+      "detail": "Menyunting 20+ video berita pertanian dan membuat naskah serta voice-over."
+    },
+    {
+      "organization": "International Youth Potential Summit · Malaysia",
+      "role": "Graphic Design & Creative Leader",
+      "period": "Jun 2023 – Jul 2024",
+      "detail": "Menghasilkan 30+ desain dalam satu bulan serta menyusun alur kerja tim kreatif."
+    },
+    {
+      "organization": "Joe Collin Jewellery",
+      "role": "Social Media & Content Planner",
+      "period": "Agu – Des 2023",
+      "detail": "Membangun kalender editorial, sistem brief, pilar konten, dan panduan tone of voice."
+    }
+  ],
+  "skills": [
+    "Leadership",
+    "Digital Marketing",
+    "Social Media Strategy",
+    "Content Planning",
+    "Copywriting",
+    "Content Writing",
+    "Creative Direction",
+    "Graphic Design",
+    "Typography",
+    "Video Editing",
+    "Voice Over",
+    "Public Speaking",
+    "Team Collaboration",
+    "Time Management",
+    "Problem Solving"
+  ],
+  "toolsAndLanguages": [
+    "Microsoft Office",
+    "Google Workspace",
+    "Google Analytics",
+    "Trello",
+    "CapCut",
+    "Adobe Premiere Pro",
+    "Bahasa Indonesia · Native",
+    "English · Professional working proficiency"
+  ]
 }

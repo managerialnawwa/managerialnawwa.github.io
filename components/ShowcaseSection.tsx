@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useSiteContent } from "@/components/SiteContentProvider";
+import { publicAsset } from "@/data/assets";
 
 const DESKTOP_VIEWPORT_WIDTH = 1520;
 const DESKTOP_VIEWPORT_HEIGHT = 950; // 16:10 ratio
@@ -114,7 +115,7 @@ function DesktopLiveIframe({
 }
 
 export default function ShowcaseSection() {
-  const { showcaseSites, sectionCopy } = useSiteContent();
+  const { showcaseSites, otherRoles, collaborationProjects, creativePortfolioLinks, sectionCopy } = useSiteContent();
   return (
     <section
       className="section showcase-section"
@@ -191,6 +192,35 @@ export default function ShowcaseSection() {
             </article>
           ))}
         </div>
+
+        <section className="profile-extra" aria-labelledby="other-roles-title">
+          <div className="profile-extra-heading">
+            <div><p className="eyebrow">Peran &amp; inisiatif lainnya</p><h3 id="other-roles-title">Ruang untuk ide baru</h3></div>
+            <p>Beberapa peran, platform, dan inisiatif yang sedang Nawwa kembangkan.</p>
+          </div>
+          <div className="other-roles-grid">
+            {otherRoles.map((item) => <article className="other-role-card" key={item.organization}>
+              {item.logo && <div className="other-role-logo"><img src={publicAsset(item.logo)} alt={`Logo ${item.organization}`} loading="lazy" /></div>}
+              <div><span className="other-role-status">{item.status}</span><h4>{item.organization}</h4><p>{item.role}</p>
+                <div className="other-role-links">
+                  {item.website && <a href={item.website} target="_blank" rel="noopener noreferrer">Website ↗</a>}
+                  {item.instagram && <a href={item.instagram} target="_blank" rel="noopener noreferrer">Instagram ↗</a>}
+                  {item.tiktok && <a href={item.tiktok} target="_blank" rel="noopener noreferrer">TikTok ↗</a>}
+                </div>
+              </div>
+            </article>)}
+          </div>
+        </section>
+
+        <section className="collaboration-wall" aria-labelledby="collaboration-title">
+          <div className="collaboration-intro">
+            <p className="eyebrow">Karya &amp; kolaborasi</p><h3 id="collaboration-title">Ide yang tumbuh bersama banyak pihak.</h3>
+            <p>Portofolio ini memuat lebih dari 500 kolaborasi dan 2.000 karya. Berikut sebagian proyek dan organisasi yang Nawwa sebutkan.</p>
+            <div className="collaboration-stats"><div><strong>500+</strong><span>Kolaborasi</span></div><div><strong>2.000+</strong><span>Karya</span></div></div>
+            <div className="showcase-links">{creativePortfolioLinks.map((link) => <a key={link.href} className="button primary" href={link.href} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>)}</div>
+          </div>
+          <ul className="collaboration-list">{collaborationProjects.map((project) => <li key={project}>{project}</li>)}</ul>
+        </section>
       </div>
     </section>
   );

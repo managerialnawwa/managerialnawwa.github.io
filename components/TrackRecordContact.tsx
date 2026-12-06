@@ -6,7 +6,7 @@ import { publicAsset } from "@/data/assets";
 import { useSiteContent } from "@/components/SiteContentProvider";
 
 export default function TrackRecordContact({ showRecords = true, showContact = true }: { showRecords?: boolean; showContact?: boolean }) {
-  const { additionalPress, ledgerRecords, mediaHighlights, profile, sectionCopy } = useSiteContent();
+  const { additionalPress, experienceHighlights, ledgerRecords, mediaHighlights, profile, sectionCopy, skills, toolsAndLanguages } = useSiteContent();
   const [copied, setCopied] = useState(false);
   const [senderName, setSenderName] = useState("");
   const [senderOrg, setSenderOrg] = useState("");
@@ -92,6 +92,15 @@ export default function TrackRecordContact({ showRecords = true, showContact = t
             </div>
           </aside>
           </div>
+
+        <section className="experience-profile" aria-labelledby="experience-profile-title">
+          <div className="experience-profile-heading"><p className="eyebrow">Pengalaman &amp; keahlian</p><h3 id="experience-profile-title">Dari strategi kreatif sampai sistem kerja.</h3><p>CV Nawwa mencatat pengalaman lebih dari tiga tahun membangun brand, mengelola tim, dan menjalankan strategi konten.</p></div>
+          <div className="experience-timeline">{experienceHighlights.map((item) => <article className="experience-card" key={`${item.organization}-${item.period}`}>
+            <div className="experience-card-meta"><span>{item.period}</span><strong>{item.organization}</strong></div>
+            <div><h4>{item.role}</h4><p>{item.detail}</p></div>
+          </article>)}</div>
+          <div className="skills-panel"><div><h4>Keahlian pilihan</h4><div className="skill-chips">{skills.map((skill) => <span key={skill}>{skill}</span>)}</div></div><div><h4>Perangkat &amp; bahasa</h4><div className="skill-chips is-muted">{toolsAndLanguages.map((item) => <span key={item}>{item}</span>)}</div></div></div>
+        </section>
 
           <div className="academic-ledger">
             {ledgerRecords.map((item) => (
@@ -185,6 +194,14 @@ export default function TrackRecordContact({ showRecords = true, showContact = t
                   <strong>Instagram</strong>
                   <div>{profile.instagramHandle}</div>
                 </div>
+                <span className="contact-action-label">Buka Profil ↗</span>
+              </a>
+              <a className="contact-item" href={profile.tiktok} target="_blank" rel="noopener noreferrer">
+                <div><strong>TikTok</strong><div>{profile.tiktokHandle}</div></div>
+                <span className="contact-action-label">Buka Profil ↗</span>
+              </a>
+              <a className="contact-item" href={profile.threads} target="_blank" rel="noopener noreferrer">
+                <div><strong>Threads</strong><div>{profile.threadsHandle}</div></div>
                 <span className="contact-action-label">Buka Profil ↗</span>
               </a>
             </div>
