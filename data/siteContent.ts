@@ -47,7 +47,7 @@ export const defaultSiteContent = {
   sectionCopy: {
     heroKicker: "PORTOFOLIO · NAWWARIYAH DHIYA",
     heroRoleSuffix: "S.Tr.I.Kom",
-    heroRoles: ["Managerial", "Executive Leader", "Creative Strategist", "Entrepreneur"],
+    heroRoles: ["Managerial", "Entrepreneur", "Business Development", "Creative Strategy", "Digital Creator"],
     heroPrimaryAction: "Lihat Peran Saya",
     heroSecondaryAction: "Mari Berkolaborasi",
     manifestoTitle: "Bagaimana saya memegang kendali dan menggerakkan organisasi.",
