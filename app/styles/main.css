@@ -1259,6 +1259,8 @@ main > section,
 .contact-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(96px, auto);
+  align-items: stretch;
   gap: 12px;
 }
 
@@ -1273,7 +1275,10 @@ main > section,
   border: 1px solid rgba(255, 255, 255, 0.15);
   font-size: 14px;
   transition: transform 180ms var(--motion-ease), background-color 180ms ease, box-shadow 180ms ease;
+  min-width: 0;
 }
+.contact-item > div:first-child { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.contact-email-item, .contact-list > .contact-item:last-child { grid-column: 1 / -1; }
 
 a.contact-item:hover, a.contact-item:focus-visible {
   transform: translateY(-2px);
@@ -1289,7 +1294,7 @@ a.contact-item:active { transform: scale(.99); }
   white-space: nowrap;
 }
 
-.contact-email-item { flex-wrap: wrap; }
+.contact-email-item { flex-wrap: nowrap; }
 .contact-email-item > div { min-width: 0; overflow-wrap: anywhere; }
 
 .experience-profile { display: grid; grid-template-columns: minmax(220px, .7fr) minmax(0, 1.3fr); gap: 28px 56px; margin: 56px 0; padding: clamp(24px, 4vw, 44px); border: 1px solid var(--line); border-radius: 24px; background: var(--paper); }
@@ -1447,17 +1452,18 @@ a.contact-item:active { transform: scale(.99); }
 .selected-project-card > span { color: var(--ink); font-size: 13px; font-weight: 700; }
 .selected-project-card h4 { margin: 0 0 8px; color: #263a31; font-size: 18px; }
 .selected-project-card p { margin: 0; color: var(--muted); line-height: 1.6; }
-.collaborator-logo-grid { display: flex; gap: 12px; overflow-x: auto; overscroll-behavior-inline: contain; padding: 2px 2px 12px; scroll-snap-type: x mandatory; scrollbar-color: var(--line) transparent; }
+.collaborator-logo-grid { display: flex; gap: 12px; overflow-x: auto; overscroll-behavior-inline: contain; padding: 8px 2px 12px; scroll-snap-type: x mandatory; scrollbar-color: var(--line) transparent; }
 .collaborator-logo-grid:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 16px; }
 .collaborator-logo-tile { display: flex; flex: 0 0 clamp(170px, 20vw, 220px); min-height: 132px; flex-direction: column; align-items: center; justify-content: center; gap: 9px; padding: 16px 14px; border: 1px solid var(--line); border-radius: 16px; background: white; text-align: center; scroll-snap-align: start; transition: transform 180ms var(--motion-ease), border-color 180ms ease, box-shadow 180ms ease; }
-.collaborator-logo-tile img { width: 100%; height: 48px; object-fit: contain; }
+.collaborator-logo-tile img { display: block; flex: 0 0 auto; width: min(100%, 190px); height: 56px; object-fit: contain; object-position: center; }
+.collaborator-logo-google img { width: min(100%, 170px); height: 58px; }
 .collaborator-logo-tile span { color: var(--muted); font-size: 12px; line-height: 1.3; }
 .network-more { margin-top: 16px; }
 .network-more summary { cursor: pointer; color: var(--ink); font-size: 14px; font-weight: 700; }
 .network-more .collaborator-logo-grid { margin-top: 14px; }
 .network-disclaimer { margin: 16px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
 @media (hover: hover) and (pointer: fine) { .collaborator-logo-tile:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 8px 18px rgba(7, 91, 56, .1); } }
-@media (max-width: 740px) { .selected-projects-heading { display: block; } .selected-projects-heading .showcase-links { margin-top: 14px; } .selected-projects-list { grid-template-columns: 1fr; } .selected-project-card { grid-template-columns: 76px 1fr; } .collaborator-logo-tile { flex-basis: 160px; min-height: 104px; padding: 12px 10px; } .collaborator-logo-tile img { height: 40px; } }
+@media (max-width: 740px) { .selected-projects-heading { display: block; } .selected-projects-heading .showcase-links { margin-top: 14px; } .selected-projects-list { grid-template-columns: 1fr; } .selected-project-card { grid-template-columns: 76px 1fr; } .collaborator-logo-tile { flex-basis: 160px; min-height: 104px; padding: 12px 10px; } .collaborator-logo-tile img { width: min(100%, 150px); height: 40px; } .collaborator-logo-google img { width: min(100%, 126px); height: 43px; } }
 @media (max-width: 720px) {
   .profile-extra, .collaboration-wall { margin-top: 40px; }
   .selected-projects { margin-top: 40px; }

@@ -225,11 +225,11 @@ export default function ShowcaseSection() {
         <section className="collaboration-wall" aria-labelledby="collaboration-title">
           <div className="collaboration-intro">
             <p className="eyebrow">07 / PROFESSIONAL NETWORK</p><h3 id="collaboration-title">Connected Platforms</h3>
-            <p>Discover What We Build. A network of organizations and platforms behind the work.</p>
+            <p>Discover What We Build.</p>
           </div>
           <div>
-            <div className="collaborator-logo-grid" role="region" aria-label="Connected platforms, scroll horizontally" tabIndex={0}>{collaboratorLogos.slice(0, 12).map((item) => <div className="collaborator-logo-tile" key={item.name}><img src={publicAsset(item.logo)} alt={item.name} loading="lazy" /><span>{item.name}</span></div>)}</div>
-            {collaboratorLogos.length > 12 && <details className="network-more"><summary>Explore more organizations in my network</summary><div className="collaborator-logo-grid" role="region" aria-label="More connected platforms, scroll horizontally" tabIndex={0}>{collaboratorLogos.slice(12).map((item) => <div className="collaborator-logo-tile" key={item.name}><img src={publicAsset(item.logo)} alt={item.name} loading="lazy" /><span>{item.name}</span></div>)}</div></details>}
+            <div className="collaborator-logo-grid" role="region" aria-label="Connected platforms, scroll horizontally" tabIndex={0}>{collaboratorLogos.slice(0, 12).map((item) => <div className={`collaborator-logo-tile${item.name === "Google" ? " collaborator-logo-google" : ""}`} key={item.name}><img src={publicAsset(item.logo)} alt={item.name} loading="lazy" /><span>{item.name}</span></div>)}</div>
+            {collaboratorLogos.length > 12 && <details className="network-more"><summary>Explore more organizations in my network</summary><div className="collaborator-logo-grid" role="region" aria-label="More connected platforms, scroll horizontally" tabIndex={0}>{collaboratorLogos.slice(12).map((item) => <div className={`collaborator-logo-tile${item.name === "Google" ? " collaborator-logo-google" : ""}`} key={item.name}><img src={publicAsset(item.logo)} alt={item.name} loading="lazy" /><span>{item.name}</span></div>)}</div></details>}
             <p className="network-disclaimer">Logos identify organizations referenced in my project and collaboration records, including work through teams and affiliated organizations. Their inclusion does not imply direct client status, endorsement or a current formal partnership.</p>
           </div>
         </section>
