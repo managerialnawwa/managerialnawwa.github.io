@@ -172,6 +172,10 @@ body { background: var(--paper); }
   .additional-press { grid-template-columns: 1fr; }
   .additional-press a { grid-template-columns: 1fr; gap: 3px; }
 }
+@media (max-width: 720px) {
+  #in-charge, #rekam-jejak { padding-block: 64px; }
+  .media-highlights { margin-top: 48px; padding-top: 28px; }
+}
 @media (max-width: 520px) {
   .hero { padding-top: 38px; }
   .hero-kicker { margin-bottom: 22px; font-size: 10px; }

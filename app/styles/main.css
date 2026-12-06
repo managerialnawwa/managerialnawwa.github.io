@@ -1386,3 +1386,7 @@ a.contact-item:hover {
 .network-more .collaborator-logo-grid { margin-top: 14px; }
 .network-disclaimer { margin: 16px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
 @media (max-width: 740px) { .selected-projects-heading { display: block; } .selected-projects-heading .showcase-links { margin-top: 14px; } .selected-projects-list { grid-template-columns: 1fr; } .selected-project-card { grid-template-columns: 76px 1fr; } .collaborator-logo-tile { min-height: 96px; padding: 12px 8px; } .collaborator-logo-tile img { height: 40px; } }
+@media (max-width: 720px) {
+  .profile-extra, .collaboration-wall { margin-top: 40px; }
+  .selected-projects { margin-top: 40px; }
+}
