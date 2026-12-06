@@ -55,7 +55,7 @@ export const profile = {
   name: "Nawwariyah Dhiya",
   shortName: "Nawwa",
   brandHandle: "managerialnawwa",
-  headline: "Managerial Professional · Entrepreneur · Business Development · Creative Strategist · Digital Creator",
+  headline: "Building brands, leading teams, and turning strategy into meaningful growth.",
   tagline: "Building brands, leading people & creating impact",
   email: "managerialnawwa@gmail.com",
   phone: "+62 8528 7567 864",
