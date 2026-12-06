@@ -371,8 +371,8 @@
     "venturesTitle": "Kisah dan kendali manajerial di setiap role.",
     "venturesDescription": "Peran lintas industri yang mencakup tata kelola, operasional, program kepemudaan, dan usaha yang segera hadir.",
     "showcaseEyebrow": "Connected Platforms",
-    "showcaseTitle": "Platform resmi yang saya kelola bersama tim.",
-    "showcaseDescription": "Jelajahi langsung halaman web dan kanal publikasi organisasi tempat saya bertugas.",
+    "showcaseTitle": "Connected Platforms",
+    "showcaseDescription": "Discover What We Build. A network of organizations and platforms behind the work.",
     "recordsEyebrow": "08 / AWARDS & RECOGNITION",
     "recordsTitle": "Milestones & recognition.",
     "mediaEyebrow": "09 / PRESS & MEDIA COVERAGE",
@@ -434,10 +434,8 @@
     "Mutawwifmu × Jago Syariah",
     "On Stage Academy (OSA)",
     "Indonesia Emas Mengabdi · Lombok",
-    "International Youth Potential Summit · Malaysia",
-    "Rukun Fest",
-    "International Kingdom",
-    "PKM-VGK · Sexpace",
+    "International Youth Potential Summit · Malaysia & Thailand",
+    "Rukun Fest by NUO",
     "With Allah · Logo & Brand Guideline"
   ],
   "creativePortfolioLinks": [
@@ -467,7 +465,7 @@
       "organization": "Youth Ranger Indonesia",
       "role": "Chief Creative & Marketing",
       "period": "Jan 2023 – Mei 2024",
-      "detail": "Memimpin konten dan pemasaran; CV mencatat pertumbuhan 100.000+ pengikut dalam setahun."
+      "detail": "Memimpin strategi konten dan pemasaran yang mendorong pertumbuhan audiens lebih dari 100.000 pengikut dalam setahun."
     },
     {
       "organization": "PT Dibimbing Digital Indonesia",
@@ -482,10 +480,10 @@
       "detail": "Menyunting 20+ video berita pertanian dan membuat naskah serta voice-over."
     },
     {
-      "organization": "International Youth Potential Summit · Malaysia",
-      "role": "Graphic Design & Creative Leader",
+      "organization": "International Youth Potential Summit · Malaysia & Thailand",
+      "role": "Creative Director & Project Leader",
       "period": "Jun 2023 – Jul 2024",
-      "detail": "Menghasilkan 30+ desain dalam satu bulan serta menyusun alur kerja tim kreatif."
+      "detail": "Memimpin arah kreatif dan koordinasi proyek lintas tim untuk rangkaian summit internasional."
     },
     {
       "organization": "Joe Collin Jewellery",
@@ -565,10 +563,6 @@
     {
       "name": "Jago Syariah",
       "logo": "/assets/network/jago-syariah.webp"
-    },
-    {
-      "name": "Mutawwifmu",
-      "logo": "/assets/network/mutawwifmu.webp"
     },
     {
       "name": "International Kingdom",
@@ -698,27 +692,17 @@
     {
       "period": "2024",
       "title": "Indonesia Emas Mengabdi · Lombok",
-      "detail": "Graphic Design & Creative Leader · audience grew from 10K to 40K+."
+      "detail": "Creative direction and visual communication for a community initiative."
     },
     {
       "period": "2023–2024",
-      "title": "International Youth Potential Summit · Malaysia",
-      "detail": "Graphic Design & Creative Leader · 30+ designs in one month."
-    },
-    {
-      "period": "2023",
-      "title": "PKM-VGK · Sexpace",
-      "detail": "Video Editor, Director & Talent · national grant recipient."
+      "title": "International Youth Potential Summit · Malaysia & Thailand",
+      "detail": "Creative Director & Project Leader."
     },
     {
       "period": "Selected project",
-      "title": "Rukun Fest",
-      "detail": "Featured in Nawwa’s professional project portfolio."
-    },
-    {
-      "period": "Selected project",
-      "title": "International Kingdom",
-      "detail": "Featured in Nawwa’s professional project portfolio."
+      "title": "Rukun Fest by NUO",
+      "detail": "Creative Director & Project Leader."
     }
   ]
 }

@@ -254,8 +254,8 @@ export const otherRoles: OtherRole[] = [
 
 export const collaborationProjects = [
   "Musikal Nada-Nada Cinta", "Mutawwifmu × Jago Syariah", "On Stage Academy (OSA)",
-  "Indonesia Emas Mengabdi · Lombok", "International Youth Potential Summit · Malaysia",
-  "Rukun Fest", "International Kingdom", "PKM-VGK · Sexpace", "With Allah · Logo & Brand Guideline",
+  "Indonesia Emas Mengabdi · Lombok", "International Youth Potential Summit · Malaysia & Thailand",
+  "Rukun Fest by NUO", "With Allah · Logo & Brand Guideline",
 ];
 
 export const collaboratorLogos = [
@@ -270,10 +270,6 @@ export const collaboratorLogos = [
   {
     "name": "Jago Syariah",
     "logo": "/assets/network/jago-syariah.webp"
-  },
-  {
-    "name": "Mutawwifmu",
-    "logo": "/assets/network/mutawwifmu.webp"
   },
   {
     "name": "International Kingdom",
@@ -389,11 +385,9 @@ export const selectedProjects = [
   { period: "2026", title: "Musikal Nada-Nada Cinta", detail: "Active creative campaign project." },
   { period: "2026", title: "Mutawwifmu × Jago Syariah", detail: "Brand collaboration campaign." },
   { period: "Active", title: "On Stage Academy (OSA)", detail: "Ongoing project in my professional portfolio." },
-  { period: "2024", title: "Indonesia Emas Mengabdi · Lombok", detail: "Graphic Design & Creative Leader · audience grew from 10K to 40K+." },
-  { period: "2023–2024", title: "International Youth Potential Summit · Malaysia", detail: "Graphic Design & Creative Leader · 30+ designs in one month." },
-  { period: "2023", title: "PKM-VGK · Sexpace", detail: "Video Editor, Director & Talent · national grant recipient." },
-  { period: "Selected project", title: "Rukun Fest", detail: "Featured in Nawwa’s professional project portfolio." },
-  { period: "Selected project", title: "International Kingdom", detail: "Featured in Nawwa’s professional project portfolio." },
+  { period: "2024", title: "Indonesia Emas Mengabdi · Lombok", detail: "Creative direction and visual communication for a community initiative." },
+  { period: "2023–2024", title: "International Youth Potential Summit · Malaysia & Thailand", detail: "Creative Director & Project Leader." },
+  { period: "Selected project", title: "Rukun Fest by NUO", detail: "Creative Director & Project Leader." },
 ];
 
 export const creativePortfolioLinks = [
@@ -404,10 +398,10 @@ export const creativePortfolioLinks = [
 export const experienceHighlights = [
   { organization: "Youth Ranger Indonesia", role: "Chief Executive Officer · Governance", period: "Jan 2025 – sekarang", detail: "Mengarahkan tata kelola lintas divisi, menyusun SOP dan alur kerja, serta mengembangkan strategi komunikasi organisasi." },
   { organization: "PT Mutawwifmu Karya Bangsa", role: "Chief Operating Officer & Brand Manager", period: "Jul 2024 – sekarang", detail: "Membangun identitas brand, panduan komunikasi, strategi konten, dan sistem operasional." },
-  { organization: "Youth Ranger Indonesia", role: "Chief Creative & Marketing", period: "Jan 2023 – Mei 2024", detail: "Memimpin konten dan pemasaran; CV mencatat pertumbuhan 100.000+ pengikut dalam setahun." },
+  { organization: "Youth Ranger Indonesia", role: "Chief Creative & Marketing", period: "Jan 2023 – Mei 2024", detail: "Memimpin strategi konten dan pemasaran yang mendorong pertumbuhan audiens lebih dari 100.000 pengikut dalam setahun." },
   { organization: "PT Dibimbing Digital Indonesia", role: "Social Media Officer · Internship MSIB Batch 7", period: "Agu – Des 2024", detail: "Mengembangkan konten lintas platform, brief kreatif, publikasi harian, dan laporan kampanye." },
   { organization: "TV Tani · Kementerian Pertanian", role: "Creative Production · Penulis, Voice Over, Editor", period: "Jan – Mei 2024", detail: "Menyunting 20+ video berita pertanian dan membuat naskah serta voice-over." },
-  { organization: "International Youth Potential Summit · Malaysia", role: "Graphic Design & Creative Leader", period: "Jun 2023 – Jul 2024", detail: "Menghasilkan 30+ desain dalam satu bulan serta menyusun alur kerja tim kreatif." },
+  { organization: "International Youth Potential Summit · Malaysia & Thailand", role: "Creative Director & Project Leader", period: "Jun 2023 – Jul 2024", detail: "Memimpin arah kreatif dan koordinasi proyek lintas tim untuk rangkaian summit internasional." },
   { organization: "Joe Collin Jewellery", role: "Social Media & Content Planner", period: "Agu – Des 2023", detail: "Membangun kalender editorial, sistem brief, pilar konten, dan panduan tone of voice." },
 ];
 
