@@ -196,6 +196,10 @@ export default function TrackRecordContact({ showRecords = true, showContact = t
                 </div>
                 <span className="contact-action-label">Buka Profil ↗</span>
               </a>
+              {profile.linkedin && <a className="contact-item" href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+                <div><strong>LinkedIn</strong><div>{profile.linkedin.replace("https://www.linkedin.com/", "")}</div></div>
+                <span className="contact-action-label">Buka Profil ↗</span>
+              </a>}
               <a className="contact-item" href={profile.tiktok} target="_blank" rel="noopener noreferrer">
                 <div><strong>TikTok</strong><div>{profile.tiktokHandle}</div></div>
                 <span className="contact-action-label">Buka Profil ↗</span>

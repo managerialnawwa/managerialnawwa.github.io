@@ -13,6 +13,7 @@ const categories = [
   "Venture & Media",
   "Governance & Sosial",
   "Operasional & Brand",
+  "Productivity Products",
 ] as const;
 
 export default function VenturesSection() {

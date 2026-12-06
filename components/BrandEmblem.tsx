@@ -14,6 +14,8 @@ const logoMap: Record<VentureId, { src: string; alt: string }> = {
     src: `${publicAsset("/assets/logo-mutawwifmu.png")}?v=2`,
     alt: "Logo PT Mutawwifmu Karya Bangsa",
   },
+  iyps: { src: publicAsset("/assets/logo-iyps-user.png"), alt: "Logo International Youth Potential Summit" },
+  pryvo: { src: publicAsset("/assets/logo-pryvo.png"), alt: "Logo Pryvo" },
   youtz: {
     src: `${publicAsset("/assets/logo-youtz.png")}?v=2`,
     alt: "Logo Youtz Media Corp",

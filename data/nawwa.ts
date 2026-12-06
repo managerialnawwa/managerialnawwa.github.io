@@ -1,6 +1,6 @@
 import { publicAsset } from "@/data/assets";
 
-export type VentureId = "nexthour" | "yri" | "mutawwifmu" | "youtz";
+export type VentureId = "youtz" | "mutawwifmu" | "yri" | "iyps" | "pryvo" | "nexthour";
 
 export interface VentureStory {
   id: VentureId;
@@ -8,6 +8,7 @@ export interface VentureStory {
   organization: string;
   role: string;
   category: "Venture & Media" | "Governance & Sosial" | "Operasional & Brand" | "Productivity Products";
+  logo?: string;
   period: string;
   headline: string;
   summary: string;
@@ -50,6 +51,7 @@ export interface CoreExpertiseItem {
 }
 
 export const profile = {
+  linkedin: "https://www.linkedin.com/in/dhiya-nawwariyah-a88bb422a",
   name: "Nawwariyah Dhiya",
   shortName: "Nawwa",
   brandHandle: "managerialnawwa",
@@ -103,32 +105,61 @@ export const leadershipPillars = [
 ] as const;
 
 export const ventures: VentureStory[] = [
-  {
-    id: "nexthour",
+{
+    id: "youtz",
     index: "01",
-    organization: "nexthour",
-    role: "Founder & CEO",
-    category: "Productivity Products",
-    period: "Coming soon",
-    headline: "Coming soon.",
-    summary: "Nexthour is a productivity product by Nawwa. More details will be shared soon.",
+    organization: "Youtz Media Corp",
+    role: "Managing Director",
+    category: "Venture & Media",
+    period: "Aktif",
+    headline: "Menggerakkan dapur media kreatif dan ekosistem komunitas Gen Z & Milenial.",
+    summary:
+      "Memimpin jalannya operasional media digital (youtzmedia.id) di bawah naungan PT Kreasi Potensi Indonesia, mencakup manajemen redaksi, strategi konten kreatif, dan kolaborasi ekosistem.",
     inCharge: [
-      "Merumuskan visi bisnis, positioning layanan, serta peta jalan pengembangan.",
-      "Mengorkestrasi kerja lintas fungsi agar target eksekusi tercapai tepat waktu.",
-      "Memimpin negosiasi strategis dan representasi utama di hadapan mitra.",
+      "Mengawasi operasional harian redaksi serta menjaga kualitas penulisan dan penyuntingan liputan strategis (termasuk agenda ekonomi kreatif nasional WCCE).",
+      "Menyelaraskan pertumbuhan komunitas pembaca muda dengan kebutuhan social media handling dan kampanye mitra brand.",
+      "Membina budaya kerja tim yang disiplin waktu, adaptif, dan relevan dengan dinamika audiens Gen Z serta Milenial.",
     ],
     storyChallenge:
-      "Membangun entitas baru membutuhkan kejelasan posisi di pasar sekaligus disiplin eksekusi agar ide tidak berhenti sebagai konsep.",
+      "Media anak muda bergerak sangat cepat; tantangan utamanya adalah menjaga konsistensi akurasi redaksi dan ketepatan jadwal di tengah tingginya arus konten.",
     storyExecution:
-      "Sebagai Founder & CEO, saya menyusun kerangka kerja operasional sejak awal, menetapkan standar kualitas output tim, dan turun langsung mengawal komunikasi dengan mitra strategis pertama.",
-    impact: "Product details and launch updates are coming soon.",
+      "Sebagai Managing Director yang juga terjun di meja redaksi, saya membangun alur koordinasi antar-divisi kreatif, memantau kalender publikasi di youtzmedia.id, dan memastikan kejelasan prioritas tim.",
+    impact: "Operasional portal youtzmedia.id dan tim kreatif berjalan stabil dengan kolaborasi ekosistem yang terus bertumbuh.",
+    website: "https://youtzmedia.id",
+    websiteLabel: "Buka Website Youtz Media ↗",
+    profileUrl: "https://www.instagram.com/youtzcorp/",
+    profileLabel: "Instagram Youtz Corp ↗",
     accent: "lime",
-    profileUrl: "https://www.instagram.com/nexthour.co/",
-    profileLabel: "Instagram nexthour ↗",
   },
-  {
-    id: "yri",
+{
+    id: "mutawwifmu",
     index: "02",
+    organization: "PT Mutawwifmu Karya Bangsa",
+    role: "COO & Brand Manager",
+    category: "Operasional & Brand",
+    period: "Aktif",
+    headline: "Menyatukan ketepatan operasional lapangan dengan kekuatan identitas brand.",
+    summary:
+      "Memimpin operasional harian sekaligus arsitektur brand untuk layanan land arrangement perjalanan umrah dan wisata halal global (visa, hotel, transportasi, dan mutawwif profesional).",
+    inCharge: [
+      "Mengendalikan alur kerja operasional layanan mitra biro perjalanan dari persiapan hingga pendampingan ibadah di Tanah Suci.",
+      "Membangun wajah brand Mutawwifmu, mulai dari arah narasi website, social media handling, hingga materi penawaran kemitraan.",
+      "Menjaga standar kualitas layanan lapangan agar selaras dengan reputasi perusahaan di mata mitra dan jamaah.",
+    ],
+    storyChallenge:
+      "Industri perjalanan ibadah menuntut ketelitian tinggi di lapangan sekaligus citra perusahaan yang kredibel di mata mitra travel.",
+    storyExecution:
+      "Memegang peran ganda sebagai COO dan Brand Manager memungkinkan saya menyelaraskan janji komunikasi brand dengan realitas SOP operasional yang dijalankan tim setiap hari.",
+    impact: "Sistem layanan land arrangement berjalan terstandar dengan citra merek yang dipercaya mitra.",
+    website: "https://mutawwifmu.com",
+    websiteLabel: "Buka Website Mutawwifmu ↗",
+    accent: "forest",
+    profileUrl: "https://www.instagram.com/mutawwifmu/",
+    profileLabel: "Instagram Mutawwifmu ↗",
+  },
+{
+    id: "yri",
+    index: "03",
     organization: "Youth Ranger Indonesia",
     role: "CEO Governance · Chief Executive Officer of Governance",
     category: "Governance & Sosial",
@@ -153,76 +184,216 @@ export const ventures: VentureStory[] = [
     accent: "magenta",
   },
   {
-    id: "mutawwifmu",
-    index: "03",
-    organization: "PT Mutawwifmu Karya Bangsa",
-    role: "COO & Brand Manager",
-    category: "Operasional & Brand",
-    period: "Aktif",
-    headline: "Menyatukan ketepatan operasional lapangan dengan kekuatan identitas brand.",
-    summary:
-      "Memimpin operasional harian sekaligus arsitektur brand untuk layanan land arrangement perjalanan umrah dan wisata halal global (visa, hotel, transportasi, dan mutawwif profesional).",
-    inCharge: [
-      "Mengendalikan alur kerja operasional layanan mitra biro perjalanan dari persiapan hingga pendampingan ibadah di Tanah Suci.",
-      "Membangun wajah brand Mutawwifmu, mulai dari arah narasi website, social media handling, hingga materi penawaran kemitraan.",
-      "Menjaga standar kualitas layanan lapangan agar selaras dengan reputasi perusahaan di mata mitra dan jamaah.",
-    ],
-    storyChallenge:
-      "Industri perjalanan ibadah menuntut ketelitian tinggi di lapangan sekaligus citra perusahaan yang kredibel di mata mitra travel.",
-    storyExecution:
-      "Memegang peran ganda sebagai COO dan Brand Manager memungkinkan saya menyelaraskan janji komunikasi brand dengan realitas SOP operasional yang dijalankan tim setiap hari.",
-    impact: "Sistem layanan land arrangement berjalan terstandar dengan citra merek yang dipercaya mitra.",
-    website: "https://mutawwifmu.com",
-    websiteLabel: "Buka Website Mutawwifmu ↗",
-    accent: "forest",
-    profileUrl: "https://www.instagram.com/mutawwifmu/",
-    profileLabel: "Instagram Mutawwifmu ↗",
+    id: "iyps",
+    index: "04",
+    organization: "International Youth Potential Summit (IYPS)",
+    role: "Advisor",
+    category: "Governance & Sosial",
+    period: "Advisor · International",
+    headline: "Helping young leaders connect global perspectives with practical ideas.",
+    summary: "IYPS is a youth platform for policy thinking, international exposure, fieldwork, and digital innovation.",
+    inCharge: ["Serving as an advisor to the International Youth Potential Summit.", "Supporting a platform that connects young leaders with international forums and practical learning."],
+    storyChallenge: "Young people need opportunities to explore global challenges while staying connected to local realities.",
+    storyExecution: "I contribute as an advisor to IYPS, a youth platform that combines international forums, policy research, fieldwork, and digital innovation.",
+    impact: "IYPS reports 800+ youth leaders trained and three international summits held.",
+    website: "https://www.iyps-yri.org/",
+    websiteLabel: "Explore IYPS ↗",
+    profileUrl: "https://www.instagram.com/iyps.yri/",
+    profileLabel: "Instagram IYPS ↗",
+    logo: "/assets/logo-iyps-user.png",
+    accent: "magenta",
   },
   {
-    id: "youtz",
-    index: "04",
-    organization: "Youtz Media Corp",
-    role: "Managing Director",
+    id: "pryvo",
+    index: "05",
+    organization: "Pryvo.id",
+    role: "COO",
     category: "Venture & Media",
-    period: "Aktif",
-    headline: "Menggerakkan dapur media kreatif dan ekosistem komunitas Gen Z & Milenial.",
-    summary:
-      "Memimpin jalannya operasional media digital (youtzmedia.id) di bawah naungan PT Kreasi Potensi Indonesia, mencakup manajemen redaksi, strategi konten kreatif, dan kolaborasi ekosistem.",
-    inCharge: [
-      "Mengawasi operasional harian redaksi serta menjaga kualitas penulisan dan penyuntingan liputan strategis (termasuk agenda ekonomi kreatif nasional WCCE).",
-      "Menyelaraskan pertumbuhan komunitas pembaca muda dengan kebutuhan social media handling dan kampanye mitra brand.",
-      "Membina budaya kerja tim yang disiplin waktu, adaptif, dan relevan dengan dinamika audiens Gen Z serta Milenial.",
-    ],
-    storyChallenge:
-      "Media anak muda bergerak sangat cepat; tantangan utamanya adalah menjaga konsistensi akurasi redaksi dan ketepatan jadwal di tengah tingginya arus konten.",
-    storyExecution:
-      "Sebagai Managing Director yang juga terjun di meja redaksi, saya membangun alur koordinasi antar-divisi kreatif, memantau kalender publikasi di youtzmedia.id, dan memastikan kejelasan prioritas tim.",
-    impact: "Operasional portal youtzmedia.id dan tim kreatif berjalan stabil dengan kolaborasi ekosistem yang terus bertumbuh.",
-    website: "https://youtzmedia.id",
-    websiteLabel: "Buka Website Youtz Media ↗",
-    profileUrl: "https://www.instagram.com/youtzcorp/",
-    profileLabel: "Instagram Youtz Corp ↗",
+    period: "Coming soon",
+    headline: "Coming soon.",
+    summary: "More details about Pryvo will be shared soon.",
+    inCharge: ["More details coming soon."],
+    storyChallenge: "More details coming soon.",
+    storyExecution: "More details coming soon.",
+    impact: "More information will be announced soon.",
+    website: "https://pryvo.id/id",
+    websiteLabel: "Visit Pryvo ↗",
+    logo: "/assets/logo-pryvo.png",
     accent: "lime",
   },
+{
+    id: "nexthour",
+    index: "06",
+    organization: "nexthour",
+    role: "Founder & CEO",
+    category: "Productivity Products",
+    period: "Coming soon",
+    headline: "Coming soon.",
+    summary: "Nexthour is a productivity product by Nawwa. More details will be shared soon.",
+    inCharge: [
+      "Merumuskan visi bisnis, positioning layanan, serta peta jalan pengembangan.",
+      "Mengorkestrasi kerja lintas fungsi agar target eksekusi tercapai tepat waktu.",
+      "Memimpin negosiasi strategis dan representasi utama di hadapan mitra.",
+    ],
+    storyChallenge:
+      "Membangun entitas baru membutuhkan kejelasan posisi di pasar sekaligus disiplin eksekusi agar ide tidak berhenti sebagai konsep.",
+    storyExecution:
+      "Sebagai Founder & CEO, saya menyusun kerangka kerja operasional sejak awal, menetapkan standar kualitas output tim, dan turun langsung mengawal komunikasi dengan mitra strategis pertama.",
+    impact: "Product details and launch updates are coming soon.",
+    accent: "lime",
+    profileUrl: "https://www.instagram.com/nexthour.co/",
+    profileLabel: "Instagram nexthour ↗",
+  }
 ];
-
 export const otherRoles: OtherRole[] = [
-  { organization: "International Youth Potential Summit (IYPS)", role: "Advisor", status: "Aktif", website: "https://www.iyps-yri.org/", instagram: "https://www.instagram.com/iyps.yri/", logo: "/assets/logo-iyps-user.png" },
   { organization: "Youtz Community Hub", role: "Managing Director", status: "Aktif", logo: "/assets/logo-youtz-community-hub.webp" },
   { organization: "Public Figure Hub", role: "Managing Director", status: "Aktif", logo: "/assets/logo-public-figure-hub.webp" },
   { organization: "Youtz Management", role: "Ekosistem Youtz", status: "Aktif", logo: "/assets/logo-youtz-management.webp" },
-  { organization: "Pryvo.id", role: "COO", status: "Coming soon", website: "https://pryvo.id/id", logo: "/assets/logo-pryvo.png" },
   { organization: "jamtayang.co", role: "Speaker", status: "Segera hadir", website: "https://jamtayang.co" },
 ];
 
 export const collaborationProjects = [
-  "With Allah (Logo & Brand Guideline)", "International Kingdom", "OSA (Active)", "Musikal Nada-Nada Cinta (Active)",
-  "Youtz Media", "Jago Syariah", "Tempo Scan", "Rukun Fest", "Pryvo", "NUO (Nassarudin Umar Office)",
-  "Indonesia Emas Mengabdi", "Gentem Group", "KemenPPA", "Youtz Management", "Public Figure Hub",
-  "Youtz Community Hub", "PPIDK ASIANIA", "Kemenpora", "Mutawwifmu", "Dompet Dhuafa", "Google", "Ekraf",
-  "PKM", "Ambiverse", "Womanhub", "Paragon", "ILO", "Menara Syariah", "Ziora Beauty", "Oxygena Wellness",
-  "AYO ASEAN", "Kementerian Pariwisata", "Pijar Foundation", "Kita Bisa", "Joe Collin", "Dibimbing.id",
-  "Cakrawala University", "Kementerian Pertanian", "Trashranger.id", "dutapotensi.id",
+  "Musikal Nada-Nada Cinta", "Mutawwifmu × Jago Syariah", "On Stage Academy (OSA)",
+  "Indonesia Emas Mengabdi · Lombok", "International Youth Potential Summit · Malaysia",
+  "Rukun Fest", "International Kingdom", "PKM-VGK · Sexpace", "With Allah · Logo & Brand Guideline",
+];
+
+export const collaboratorLogos = [
+  {
+    "name": "On Stage Academy",
+    "logo": "/assets/network/on-stage-academy.webp"
+  },
+  {
+    "name": "Musikal Nada-Nada Cinta",
+    "logo": "/assets/network/musikal-nada-nada-cinta.webp"
+  },
+  {
+    "name": "Jago Syariah",
+    "logo": "/assets/network/jago-syariah.webp"
+  },
+  {
+    "name": "Mutawwifmu",
+    "logo": "/assets/network/mutawwifmu.webp"
+  },
+  {
+    "name": "International Kingdom",
+    "logo": "/assets/network/international-kingdom.webp"
+  },
+  {
+    "name": "Tempo Scan",
+    "logo": "/assets/network/tempo-scan.webp"
+  },
+  {
+    "name": "ParagonCorp",
+    "logo": "/assets/network/paragoncorp.webp"
+  },
+  {
+    "name": "Dibimbing",
+    "logo": "/assets/network/dibimbing.webp"
+  },
+  {
+    "name": "Gentem Group",
+    "logo": "/assets/network/gentem-group.webp"
+  },
+  {
+    "name": "Indonesia Emas Mengabdi",
+    "logo": "/assets/network/indonesia-emas-mengabdi.webp"
+  },
+  {
+    "name": "Dompet Dhuafa",
+    "logo": "/assets/network/dompet-dhuafa.webp"
+  },
+  {
+    "name": "International Labour Organization",
+    "logo": "/assets/network/international-labour-organization.webp"
+  },
+  {
+    "name": "KemenPPPA",
+    "logo": "/assets/network/kemenpppa.webp"
+  },
+  {
+    "name": "Kemenpora",
+    "logo": "/assets/network/kemenpora.webp"
+  },
+  {
+    "name": "Google",
+    "logo": "/assets/network/google.webp"
+  },
+  {
+    "name": "Ekraf",
+    "logo": "/assets/network/ekraf.webp"
+  },
+  {
+    "name": "PKM",
+    "logo": "/assets/network/pkm.webp"
+  },
+  {
+    "name": "Ambiverse Foundation",
+    "logo": "/assets/network/ambiverse-foundation.webp"
+  },
+  {
+    "name": "Womanhub",
+    "logo": "/assets/network/womanhub.webp"
+  },
+  {
+    "name": "Menara Syariah",
+    "logo": "/assets/network/menara-syariah.webp"
+  },
+  {
+    "name": "Oxygena Wellness",
+    "logo": "/assets/network/oxygena-wellness.webp"
+  },
+  {
+    "name": "ASEAN Youth Organization",
+    "logo": "/assets/network/asean-youth-organization.webp"
+  },
+  {
+    "name": "Kementerian Pariwisata",
+    "logo": "/assets/network/kementerian-pariwisata.webp"
+  },
+  {
+    "name": "Pijar Foundation",
+    "logo": "/assets/network/pijar-foundation.webp"
+  },
+  {
+    "name": "Kitabisa",
+    "logo": "/assets/network/kitabisa.webp"
+  },
+  {
+    "name": "Cakrawala University",
+    "logo": "/assets/network/cakrawala-university.webp"
+  },
+  {
+    "name": "Kementerian Pertanian",
+    "logo": "/assets/network/kementerian-pertanian.webp"
+  },
+  {
+    "name": "TrashRanger.id",
+    "logo": "/assets/network/trashranger-id.webp"
+  },
+  {
+    "name": "Duta Potensi",
+    "logo": "/assets/network/duta-potensi.webp"
+  },
+  {
+    "name": "PPIDK Asiania",
+    "logo": "/assets/network/ppidk-asiania.webp"
+  },
+  {
+    "name": "Nasaruddin Umar Office",
+    "logo": "/assets/network/nasaruddin-umar-office.webp"
+  }
+];
+
+export const selectedProjects = [
+  { period: "2026", title: "Musikal Nada-Nada Cinta", detail: "Active creative campaign project." },
+  { period: "2026", title: "Mutawwifmu × Jago Syariah", detail: "Brand collaboration campaign." },
+  { period: "Active", title: "On Stage Academy (OSA)", detail: "Ongoing project in my professional portfolio." },
+  { period: "2024", title: "Indonesia Emas Mengabdi · Lombok", detail: "Graphic Design & Creative Leader · audience grew from 10K to 40K+." },
+  { period: "2023–2024", title: "International Youth Potential Summit · Malaysia", detail: "Graphic Design & Creative Leader · 30+ designs in one month." },
+  { period: "2023", title: "PKM-VGK · Sexpace", detail: "Video Editor, Director & Talent · national grant recipient." },
+  { period: "Selected project", title: "Rukun Fest", detail: "Featured in Nawwa’s professional project portfolio." },
+  { period: "Selected project", title: "International Kingdom", detail: "Featured in Nawwa’s professional project portfolio." },
 ];
 
 export const creativePortfolioLinks = [
@@ -309,41 +480,12 @@ export const showcaseSites: ShowcaseSite[] = [
 ];
 
 export const ledgerRecords = [
-  {
-    year: "2025",
-    category: "Publikasi Jurnal Ilmiah",
-    title: "Penulis Utama · Jurnal AL-MANAR Vol. 14 No. 1 (hlm. 623-636)",
-    detail:
-      "Menerbitkan riset kuantitatif berjudul 'Pengaruh Terpaan Media Sosial Instagram @youthranger.id Terhadap Partisipasi Rangers dalam Kegiatan Youth Ranger Indonesia', ditambah riset analisis konten Reels komunitas (@iympack.id).",
-  },
-  {
-    year: "2024–2025",
-    category: "Corporate Branding",
-    title: "Company Branding Team · Surya Sumatera Group",
-    detail:
-      "Berkarier di industri perhiasan lab-grown untuk memperkuat identitas korporat, strategi komunikasi merek, dan materi branding perusahaan.",
-  },
-  {
-    year: "2024",
-    category: "Delegasi Internasional",
-    title: "Delegasi International Youth Symposium 2024",
-    detail:
-      "Terpilih mewakili mahasiswa dalam forum kepemimpinan internasional bertema 'Empowering Youth Leader for Global Change'.",
-  },
-  {
-    year: "2023",
-    category: "Inovasi & Penyiaran Nasional",
-    title: "Finalis PKM-VGK ('Sexpace') & Juara Harapan 3 News Anchor Nasional",
-    detail:
-      "Menjadi Finalis Program Kreativitas Mahasiswa Video Gagasan Konstruktif (proyek Sexpace) serta meraih Juara Harapan 3 cabang News Anchor pada Kompetisi Nasional FIS UNJ 2023.",
-  },
-  {
-    year: "2022",
-    category: "Penghargaan Sinema",
-    title: "Juara 3 Festival Film Sosiologi UNJ",
-    detail:
-      "Meraih penghargaan tingkat universitas pada ajang Festival Film Sosiologi yang diselenggarakan oleh BEMP Sosiologi Universitas Negeri Jakarta.",
-  },
+  { year: "2025", category: "Award", title: "Best Applied Bachelor’s Graduate", detail: "Faculty of Social Sciences and Law, Universitas Negeri Jakarta." },
+  { year: "2024", category: "Award", title: "Best Chief (Leader)", detail: "Youth Ranger Indonesia." },
+  { year: "2023", category: "Grant", title: "National PKM-VGK Grant", detail: "Kemendikbudristek." },
+  { year: "2023", category: "Recognition", title: "Third Honourable Mention · News Anchor", detail: "Komnas FIS." },
+  { year: "2022", category: "Recognition", title: "Third Place · National Film Festival", detail: "National Sociology Film Festival." },
+  { year: "2024", category: "Mentorship", title: "Workshop Presenter & Mentor", detail: "Innovative Design Platform Development and YRI Sumatera 2 graphic design mentoring." },
 ] as const;
 
 export const mediaHighlights = [

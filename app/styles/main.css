@@ -1368,3 +1368,21 @@ a.contact-item:hover {
     transform: none !important;
   }
 }
+
+.selected-projects { margin-top: clamp(52px, 7vw, 88px); }
+.selected-projects-heading { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 22px; }
+.selected-projects-heading h3 { margin: 8px 0 0; color: var(--ink); font-family: var(--font-display); font-size: clamp(28px, 4vw, 44px); }
+.selected-projects-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.selected-project-card { display: grid; grid-template-columns: minmax(74px, .45fr) 1fr; gap: 22px; padding: 22px 16px 22px 0; border-bottom: 1px solid var(--line); }
+.selected-project-card > span { color: var(--ink); font-size: 13px; font-weight: 700; }
+.selected-project-card h4 { margin: 0 0 8px; color: #263a31; font-size: 18px; }
+.selected-project-card p { margin: 0; color: var(--muted); line-height: 1.6; }
+.collaborator-logo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.collaborator-logo-tile { display: flex; min-height: 112px; flex-direction: column; align-items: center; justify-content: center; gap: 9px; padding: 14px 10px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: white; text-align: center; }
+.collaborator-logo-tile img { width: 100%; height: 48px; object-fit: contain; }
+.collaborator-logo-tile span { color: var(--muted); font-size: 12px; line-height: 1.3; }
+.network-more { margin-top: 16px; }
+.network-more summary { cursor: pointer; color: var(--ink); font-size: 14px; font-weight: 700; }
+.network-more .collaborator-logo-grid { margin-top: 14px; }
+.network-disclaimer { margin: 16px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+@media (max-width: 740px) { .selected-projects-heading { display: block; } .selected-projects-heading .showcase-links { margin-top: 14px; } .selected-projects-list { grid-template-columns: 1fr; } .selected-project-card { grid-template-columns: 76px 1fr; } .collaborator-logo-tile { min-height: 96px; padding: 12px 8px; } .collaborator-logo-tile img { height: 40px; } }

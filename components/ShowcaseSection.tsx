@@ -115,7 +115,7 @@ function DesktopLiveIframe({
 }
 
 export default function ShowcaseSection() {
-  const { showcaseSites, otherRoles, collaborationProjects, creativePortfolioLinks, sectionCopy } = useSiteContent();
+  const { showcaseSites, otherRoles, selectedProjects, collaboratorLogos, creativePortfolioLinks, sectionCopy } = useSiteContent();
   return (
     <section
       className="section showcase-section"
@@ -195,8 +195,8 @@ export default function ShowcaseSection() {
 
         <section className="profile-extra" aria-labelledby="other-roles-title">
           <div className="profile-extra-heading">
-            <div><p className="eyebrow">Peran &amp; inisiatif lainnya</p><h3 id="other-roles-title">Ruang untuk ide baru</h3></div>
-            <p>Beberapa peran, platform, dan inisiatif yang sedang Nawwa kembangkan.</p>
+            <div><p className="eyebrow">Additional leadership roles</p><h3 id="other-roles-title">Beyond my executive roles</h3></div>
+            <p>More leadership work, communities and initiatives across Nawwa’s professional ecosystem.</p>
           </div>
           <div className="other-roles-grid">
             {otherRoles.map((item) => <article className="other-role-card" key={item.organization}>
@@ -212,13 +212,26 @@ export default function ShowcaseSection() {
           </div>
         </section>
 
+        <section className="selected-projects" aria-labelledby="selected-projects-title">
+          <div className="selected-projects-heading">
+            <div><p className="eyebrow">Selected work</p><h3 id="selected-projects-title">Selected Projects &amp; Campaigns</h3></div>
+            <div className="showcase-links">{creativePortfolioLinks.map((link) => <a key={link.href} className="text-link" href={link.href} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>)}</div>
+          </div>
+          <div className="selected-projects-list">{selectedProjects.map((project) => <article key={`${project.period}-${project.title}`} className="selected-project-card">
+            <span>{project.period}</span><div><h4>{project.title}</h4><p>{project.detail}</p></div>
+          </article>)}</div>
+        </section>
+
         <section className="collaboration-wall" aria-labelledby="collaboration-title">
           <div className="collaboration-intro">
-            <p className="eyebrow">Karya &amp; kolaborasi</p><h3 id="collaboration-title">Ide yang tumbuh bersama banyak pihak.</h3>
-            <p>Berikut sebagian proyek dan organisasi yang pernah bekerja sama dengan Nawwa.</p>
-            <div className="showcase-links">{creativePortfolioLinks.map((link) => <a key={link.href} className="button primary" href={link.href} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>)}</div>
+            <p className="eyebrow">07 / Collaborators &amp; professional network</p><h3 id="collaboration-title">Connected by meaningful work.</h3>
+            <p>Brands, institutions, organizations and communities across my project and professional ecosystem.</p>
           </div>
-          <ul className="collaboration-list">{collaborationProjects.map((project) => <li key={project}>{project}</li>)}</ul>
+          <div>
+            <div className="collaborator-logo-grid">{collaboratorLogos.slice(0, 12).map((item) => <div className="collaborator-logo-tile" key={item.name}><img src={publicAsset(item.logo)} alt={item.name} loading="lazy" /><span>{item.name}</span></div>)}</div>
+            {collaboratorLogos.length > 12 && <details className="network-more"><summary>Explore more organizations in my network</summary><div className="collaborator-logo-grid">{collaboratorLogos.slice(12).map((item) => <div className="collaborator-logo-tile" key={item.name}><img src={publicAsset(item.logo)} alt={item.name} loading="lazy" /><span>{item.name}</span></div>)}</div></details>}
+            <p className="network-disclaimer">Logos identify organizations referenced in my project and collaboration records, including work through teams and affiliated organizations. Their inclusion does not imply direct client status, endorsement or a current formal partnership.</p>
+          </div>
         </section>
       </div>
     </section>
